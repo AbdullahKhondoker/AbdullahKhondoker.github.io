@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Abdullah Khondoker</title>
-<meta name="description" content="Abdullah Khondoker: trustworthy and interpretable machine learning for medical imaging and clinical data. Calibration, uncertainty, leakage-free evaluation, explanation faithfulness.">
+<meta name="description" content="Abdullah Khondoker tests whether medical AI keeps its promises where care is decided: leakage-free evaluation, calibration, certified decision thresholds, and explanations that reflect the evidence.">
 <meta property="og:title" content="Abdullah Khondoker">
-<meta property="og:description" content="Trustworthy and interpretable machine learning for medical imaging and clinical data.">
+<meta property="og:description" content="A strong score is not evidence of safe decisions. Trustworthy machine learning for medical imaging.">
 <meta property="og:image" content="photo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,13 +30,7 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font: 400 17px/1.7 var(--sans);
-    overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
-  }
+  body { background: var(--bg); color: var(--text); font: 400 17px/1.7 var(--sans); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
   body.has-cursor, body.has-cursor a, body.has-cursor button { cursor: none; }
   a { color: inherit; text-decoration: none; }
   ::selection { background: var(--warm); color: #fff; }
@@ -50,13 +44,7 @@
   .cursor-ring.is-hover { width: 64px; height: 64px; margin: -32px 0 0 -32px; background: rgba(94,234,212,.08); border-color: rgba(94,234,212,.9); }
   .cursor-ring.is-down { width: 28px; height: 28px; margin: -14px 0 0 -14px; }
 
-  nav {
-    position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
-    display: flex; gap: 4px; align-items: center;
-    padding: 6px; border: 1px solid var(--line); border-radius: 999px;
-    background: rgba(10,12,17,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-    z-index: 90; font: 500 13px/1 var(--sans);
-  }
+  nav { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; align-items: center; padding: 6px; border: 1px solid var(--line); border-radius: 999px; background: rgba(10,12,17,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); z-index: 90; font: 500 13px/1 var(--sans); }
   nav .mono { font-family: var(--serif); font-size: 20px; padding: 4px 14px 4px 12px; color: var(--hot); }
   nav a.link { padding: 9px 14px; border-radius: 999px; color: var(--muted); transition: color .2s, background .2s; }
   nav a.link:hover { color: var(--text); }
@@ -68,6 +56,7 @@
   .label::before { content: ""; width: 22px; height: 1px; background: currentColor; }
   h2.title { font: 400 clamp(38px, 5vw, 60px)/1.05 var(--serif); letter-spacing: -.01em; margin: 18px 0 40px; }
   h2.title em { color: var(--hot); }
+  .intro { font-size: 19px; color: var(--muted); max-width: 62ch; margin: -18px 0 46px; }
 
   .hero { min-height: 100vh; display: flex; align-items: center; overflow: hidden; border-bottom: 1px solid var(--line); }
   #field { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -78,7 +67,7 @@
   .hero h1 .line span { display: inline-block; transform: translateY(105%); transition: transform 1.1s var(--ease); }
   .hero h1 .line:nth-child(2) span { transition-delay: .12s; font-style: italic; color: var(--hot); }
   .loaded .hero h1 .line span { transform: none; }
-  .lede { font-size: clamp(18px, 2vw, 21px); color: var(--muted); max-width: 33ch; }
+  .lede { font-size: clamp(18px, 2vw, 21px); color: var(--muted); max-width: 34ch; }
   .lede .rot { color: var(--text); border-bottom: 1px solid var(--warm); white-space: nowrap; }
   .lede .caret { display: inline-block; width: 2px; height: 1.05em; background: var(--hot); margin-left: 2px; vertical-align: -3px; animation: blink 1s steps(1) infinite; }
   @keyframes blink { 50% { opacity: 0; } }
@@ -105,19 +94,21 @@
   .portrait .border { position: absolute; inset: -1px; border-radius: 23px; padding: 1px; background: linear-gradient(140deg, var(--hot), transparent 40%, transparent 60%, var(--deep)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
   .portrait .initials { position: absolute; inset: 0; display: none; place-items: center; font: 400 120px/1 var(--serif); color: var(--hot); }
   .portrait.no-photo .initials { display: grid; }
-  .portrait-cap { display: none; }
-  .portrait-cap b { color: var(--hot); font-weight: 400; }
   .scroll-hint { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); z-index: 2; font: 400 11px/1 var(--mono); letter-spacing: .2em; color: var(--faint); display: flex; flex-direction: column; align-items: center; gap: 10px; }
   .scroll-hint i { width: 1px; height: 38px; background: linear-gradient(var(--hot), transparent); animation: drip 2s var(--ease) infinite; transform-origin: top; }
   @keyframes drip { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
 
-  .stats { border-bottom: 1px solid var(--line); background: var(--bg-2); }
-  .stats .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
-  .stat { padding: 42px 26px; border-left: 1px solid var(--line); }
-  .stat:first-child { border-left: 0; padding-left: 0; }
-  .stat .num { font: 400 clamp(40px, 4.4vw, 58px)/1 var(--serif); color: var(--text); }
-  .stat .num small { font-size: .55em; color: var(--hot); margin-left: 2px; }
-  .stat p { margin-top: 12px; font-size: 14px; line-height: 1.5; color: var(--muted); max-width: 22ch; }
+  .hid { background: var(--bg-2); border-bottom: 1px solid var(--line); padding: 96px 0 100px; }
+  .hid-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
+  .h-item { padding: 34px 26px 6px; border-left: 1px solid var(--line); }
+  .h-item:first-child { border-left: 0; padding-left: 0; }
+  .h-what { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--faint); min-height: 32px; }
+  .h-nums { display: flex; align-items: baseline; gap: 10px; margin: 18px 0 14px; font-family: var(--serif); white-space: nowrap; }
+  .h-nums .from { font-size: clamp(26px, 2.6vw, 34px); color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(141,149,165,.5); text-decoration-thickness: 1px; }
+  .h-nums .arrow { font-family: var(--mono); font-size: 14px; color: var(--faint); }
+  .h-nums .to { font-size: clamp(40px, 4.2vw, 56px); color: var(--hot); line-height: 1; }
+  .h-item p { font-size: 14.5px; line-height: 1.55; color: var(--muted); max-width: 26ch; }
+  .h-item p b { color: var(--text); font-weight: 500; }
 
   .block { padding: 130px 0; border-bottom: 1px solid var(--line); }
 
@@ -129,6 +120,9 @@
   .polaroid:hover { transform: rotate(0deg) translateY(-6px) scale(1.02); }
   .polaroid img { display: block; width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 2px; }
   .polaroid span { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font: italic 400 20px/1 var(--serif); color: #2b2b2b; }
+  .facts { margin-top: 34px; display: grid; gap: 12px; font-size: 14.5px; color: var(--muted); }
+  .facts div { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+  .facts b { color: var(--text); font-weight: 500; text-align: right; }
 
   .themes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
   .card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 32px 28px 30px; overflow: hidden; transition: border-color .3s, transform .5s var(--ease); }
@@ -144,7 +138,7 @@
   .chip:hover { color: var(--text); border-color: var(--faint); }
   .chip.on { background: var(--text); color: var(--bg); border-color: var(--text); }
   .pubs { display: flex; flex-direction: column; }
-  .pub { display: grid; grid-template-columns: 130px 1fr; gap: 28px; padding: 28px 0; border-top: 1px solid var(--line); transition: opacity .4s, transform .4s var(--ease); position: relative; }
+  .pub { display: grid; grid-template-columns: 150px 1fr; gap: 28px; padding: 28px 0; border-top: 1px solid var(--line); position: relative; }
   .pub:last-child { border-bottom: 1px solid var(--line); }
   .pub.hide { display: none; }
   .pub .venue { font: 500 13px/1.4 var(--mono); color: var(--muted); }
@@ -156,15 +150,28 @@
   .pub:hover h4 { color: var(--hot); }
   .pub .auth { font-size: 14px; color: var(--faint); margin-top: 8px; }
   .pub .auth .me { color: var(--text); }
-  .pub .note { font-size: 15px; color: var(--muted); margin-top: 12px; max-width: 70ch; }
+  .pub .note { font-size: 15px; color: var(--muted); margin-top: 12px; max-width: 72ch; }
   .pub::after { content: ""; position: absolute; left: 0; top: -1px; height: 1px; width: 0; background: var(--hot); transition: width .6s var(--ease); }
   .pub:hover::after { width: 100%; }
 
   .now { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
   .now .card h3 { margin-top: 18px; }
+  .now .card .sub { font: 400 13px/1.5 var(--mono); color: var(--faint); margin: -6px 0 14px; }
   .pill { display: inline-flex; align-items: center; gap: 8px; font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--hot); }
   .pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--hot); box-shadow: 0 0 0 0 rgba(94,234,212,.6); animation: pulse 2s infinite; }
   @keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(94,234,212,0); } 100% { box-shadow: 0 0 0 0 rgba(94,234,212,0); } }
+
+  .next-list { border-top: 1px solid var(--line); }
+  .q { display: grid; grid-template-columns: 90px 1fr 1.2fr; gap: 28px; padding: 34px 0; border-bottom: 1px solid var(--line); align-items: start; transition: background .3s; }
+  .q:hover { background: linear-gradient(90deg, rgba(94,234,212,.04), transparent 70%); }
+  .q .n { font: 400 44px/1 var(--serif); color: var(--faint); transition: color .3s; }
+  .q:hover .n { color: var(--hot); }
+  .q h3 { font: 400 27px/1.2 var(--serif); }
+  .q p { font-size: 15.5px; color: var(--muted); }
+  .vision { margin-top: 64px; padding: 44px 46px; border: 1px solid var(--line); border-radius: 22px; background: radial-gradient(600px circle at 0% 0%, rgba(109,74,255,.14), transparent 60%), var(--card); }
+  .vision .label { color: #a996ff; }
+  .vision p { font: 400 clamp(26px, 3vw, 36px)/1.3 var(--serif); margin-top: 18px; max-width: 30ch; }
+  .vision p em { color: var(--hot); }
 
   .timeline { position: relative; padding-left: 38px; }
   .timeline::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 1px; background: var(--line); }
@@ -176,15 +183,16 @@
   .t-item h3 { font: 400 30px/1.2 var(--serif); margin: 12px 0 4px; }
   .t-item .role { color: var(--muted); font-size: 15px; }
   .t-item ul { margin-top: 16px; list-style: none; }
-  .t-item li { position: relative; padding-left: 20px; color: #c2c1bd; font-size: 16px; margin-bottom: 8px; max-width: 72ch; }
+  .t-item li { position: relative; padding-left: 20px; color: #c2c1bd; font-size: 16px; margin-bottom: 8px; max-width: 74ch; }
   .t-item li::before { content: ""; position: absolute; left: 0; top: 12px; width: 8px; height: 1px; background: var(--faint); }
 
   .contact { padding: 150px 0 60px; text-align: center; overflow: hidden; }
-  .contact h2 { font: 400 clamp(52px, 9vw, 128px)/.95 var(--serif); letter-spacing: -.02em; margin: 24px 0 40px; }
+  .contact h2 { font: 400 clamp(52px, 9vw, 128px)/.95 var(--serif); letter-spacing: -.02em; margin: 24px 0 22px; }
   .contact h2 em { color: var(--hot); }
-  .contact .mail { display: inline-block; font: 400 clamp(18px, 2.3vw, 26px)/1 var(--mono); padding: 22px 34px; border: 1px solid var(--line); border-radius: 999px; transition: border-color .3s, background .3s, color .3s; will-change: transform; }
+  .contact .sub { color: var(--muted); max-width: 52ch; margin: 0 auto 40px; }
+  .contact .mail { display: inline-block; font: 400 clamp(17px, 2.3vw, 26px)/1 var(--mono); padding: 22px 34px; border: 1px solid var(--line); border-radius: 999px; transition: border-color .3s, background .3s, color .3s; will-change: transform; }
   .contact .mail:hover { border-color: var(--hot); color: var(--hot); background: rgba(94,234,212,.06); }
-  .socials { display: flex; justify-content: center; gap: 26px; margin-top: 40px; font: 500 14px/1 var(--sans); color: var(--muted); }
+  .socials { display: flex; justify-content: center; gap: 26px; margin-top: 40px; font: 500 14px/1 var(--sans); color: var(--muted); flex-wrap: wrap; }
   .socials a:hover { color: var(--hot); }
   footer { margin-top: 110px; display: flex; justify-content: space-between; font: 400 12px/1 var(--mono); color: var(--faint); border-top: 1px solid var(--line); padding-top: 22px; }
 
@@ -195,19 +203,23 @@
     nav a.link.hide-sm { display: none; }
     .hero .wrap { grid-template-columns: 1fr; gap: 50px; padding-top: 120px; }
     .portrait-wrap { justify-self: start; max-width: 300px; }
-    .stats .wrap { grid-template-columns: 1fr 1fr; }
-    .stat:nth-child(3) { border-left: 0; padding-left: 0; }
-    .stat { border-top: 1px solid var(--line); }
-    .stat:nth-child(-n+2) { border-top: 0; }
+    .hid-grid { grid-template-columns: 1fr 1fr; }
+    .h-item:nth-child(3) { border-left: 0; padding-left: 0; }
+    .h-item { padding-bottom: 30px; }
     .about-grid, .themes, .now { grid-template-columns: 1fr; }
     .polaroid { max-width: 280px; }
     .pub { grid-template-columns: 1fr; gap: 10px; }
+    .q { grid-template-columns: 60px 1fr; }
+    .q p { grid-column: 2; }
     .block { padding: 96px 0; }
+    .vision { padding: 32px 28px; }
   }
-  @media (max-width: 520px) {
+  @media (max-width: 560px) {
     nav { gap: 0; }
     nav a.link { padding: 9px 10px; }
     .scroll-hint { display: none; }
+    .hid-grid { grid-template-columns: 1fr; }
+    .h-item { border-left: 0; padding-left: 0; border-bottom: 1px solid var(--line); }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
@@ -227,8 +239,9 @@
   <a href="#about" class="link">About</a>
   <a href="#research" class="link hide-sm">Research</a>
   <a href="#publications" class="link">Papers</a>
+  <a href="#next" class="link">Next</a>
   <a href="#experience" class="link hide-sm">Path</a>
-  <a href="#contact" class="link">Contact</a>
+  <a href="#contact" class="link hide-sm">Contact</a>
 </nav>
 
 <section class="hero" id="top">
@@ -239,7 +252,7 @@
       <h1><span class="line"><span>Abdullah</span></span><span class="line"><span>Khondoker</span></span></h1>
       <p class="lede fade-up d1">I build medical AI that is honest about <span class="rot" id="rot">what it knows</span><span class="caret"></span></p>
       <div class="cta fade-up d2">
-        <a class="btn primary magnetic" href="#publications">Read the papers
+        <a class="btn primary magnetic" href="#hid">See what the scores hid
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         <a class="btn magnetic" href="cv.pdf" target="_blank" rel="noopener">Download CV</a>
         <a class="btn magnetic" href="https://scholar.google.com/citations?user=CByf8YkAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
@@ -255,18 +268,37 @@
         <div class="glow"></div>
         <div class="border"></div>
       </div>
-      <div class="portrait-cap"><span>patch_embed(me)</span><b id="tokCount">0 / 48 tokens</b></div>
     </div>
   </div>
   <div class="scroll-hint">SCROLL<i></i></div>
 </section>
 
-<section class="stats">
+<section class="hid" id="hid">
   <div class="wrap">
-    <div class="stat reveal"><div class="num"><span data-count="47952" data-fmt="int">0</span></div><p>Grad-CAM comparisons checked to verify one theorem</p></div>
-    <div class="stat reveal"><div class="num"><span data-count="39.49" data-dec="2">0</span><small>%</small></div><p>of HAM10000 test images found leaking from training</p></div>
-    <div class="stat reveal"><div class="num"><span data-count="6">0</span></div><p>papers and manuscripts, three accepted or published as first author</p></div>
-    <div class="stat reveal"><div class="num"><span data-count="3.78" data-dec="2">0</span><small>/4</small></div><p>CGPA, Computer Science and Engineering, AIUB</p></div>
+    <span class="label reveal">What the score hid</span>
+    <h2 class="title reveal">Four models looked strong. <em>Then I checked.</em></h2>
+    <div class="hid-grid">
+      <div class="h-item reveal">
+        <div class="h-what">Diabetic retinopathy &middot; new site</div>
+        <div class="h-nums"><span class="from">0.93</span><span class="arrow">&rarr;</span><span class="to"><span data-count="32">0</span>%</span></div>
+        <p>The AUROC held at an external site, but the referral cutoff caught only <b>32% of the images that needed referral</b>.</p>
+      </div>
+      <div class="h-item reveal">
+        <div class="h-what">Skin disease &middot; 416 patients</div>
+        <div class="h-nums"><span class="from">81%</span><span class="arrow">&rarr;</span><span class="to"><span data-count="46">0</span>%</span></div>
+        <p>Accuracy once <b>no patient appeared in both training and test</b>. Nine architectures landed between 43.2% and 50.2%.</p>
+      </div>
+      <div class="h-item reveal">
+        <div class="h-what">Heart attack &middot; 1,319 records</div>
+        <div class="h-nums"><span class="from">0.98</span><span class="arrow">&rarr;</span><span class="to"><span data-count="0.59" data-dec="2">0</span></span></div>
+        <p>ROC AUC without <b>troponin and CK-MB</b>, two markers that already diagnose a heart attack.</p>
+      </div>
+      <div class="h-item reveal">
+        <div class="h-what">Brain tumor MRI &middot; attention</div>
+        <div class="h-nums"><span class="from">IoU 0.40</span><span class="arrow">&rarr;</span><span class="to"><span data-count="2">0</span>%</span></div>
+        <p>Attention trained onto the tumor, yet replacing it changed the <b>decision margin by a median of 2%</b>.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -274,14 +306,20 @@
   <div class="wrap about-grid">
     <div class="about-text">
       <span class="label reveal">About</span>
-      <h2 class="title reveal">A high score is a <em>claim</em>, not a guarantee.</h2>
-      <p class="reveal">I am a Research Assistant at the <strong>Artificial Intelligence Research &amp; Innovation Lab</strong> in Dhaka. I graduated in April 2026 with a B.Sc. in Computer Science and Engineering from American International University-Bangladesh, and I am applying to PhD programs for Fall 2027.</p>
-      <p class="reveal">Most of my work asks what a model's number actually promises. Do the train and test splits leak? Does the confidence match how often it is right? Does the explanation show what the model relies on, or only what we hoped it would?</p>
+      <h2 class="title reveal">A strong score is not evidence of <em>safe decisions</em>.</h2>
+      <p class="reveal">My undergraduate thesis detected kidney stones on CT with 99.4% accuracy. The number came from a single public dataset and was never tested anywhere else. That gap turned my work from building models to testing them.</p>
+      <p class="reveal">Every study since has found something a headline score concealed: a test set that remembered training, a confidence that was not earned, an explanation that pointed at the right place for the wrong reasons. So I now judge a model by its decisions, at the point where care is decided, and I try to <strong>certify</strong> those decisions rather than report them.</p>
       <div class="pull reveal">A model can point to the tumor without relying on it.</div>
-      <p class="reveal">Right now I am working on small labeled audits that certify whether a deployed model still meets its clinical target at a new hospital, and on keeping that guarantee valid after deployment.</p>
+      <p class="reveal">I am a Research Assistant at the <strong>Artificial Intelligence Research &amp; Innovation Lab</strong> in Dhaka, and I am applying to PhD programs for Fall 2027.</p>
     </div>
     <div class="reveal">
       <div class="polaroid"><img src="photo-casual.jpg" alt="Abdullah Khondoker outdoors" loading="lazy"><span>off the clock</span></div>
+      <div class="facts">
+        <div><span>B.Sc. CSE, AIUB</span><b>April 2026</b></div>
+        <div><span>CGPA</span><b>3.78 / 4.00</b></div>
+        <div><span>Honors</span><b>Cum Laude, Dean's List &times;3</b></div>
+        <div><span>Based in</span><b>Dhaka, UTC+6</b></div>
+      </div>
     </div>
   </div>
 </section>
@@ -289,25 +327,25 @@
 <section class="block" id="research">
   <div class="wrap">
     <span class="label reveal">Research</span>
-    <h2 class="title reveal">Three questions I keep <em>asking</em>.</h2>
+    <h2 class="title reveal">Three questions I ask <em>every model</em>.</h2>
     <div class="themes">
       <article class="card spot reveal">
         <svg class="viz" viewBox="0 0 70 52" fill="none"><rect x="1" y="1" width="30" height="50" rx="3" stroke="#5a6273"/><rect x="39" y="1" width="30" height="50" rx="3" stroke="#5a6273"/><rect x="21" y="18" width="28" height="16" rx="3" fill="#4f7cff" fill-opacity=".35" stroke="#4f7cff"/></svg>
         <span class="idx">01</span>
-        <h3>Does the evaluation leak?</h3>
-        <p>Splitting by image instead of by lesion or patient lets the test set remember training. I found 39.49% of HAM10000 test images share a lesion with training under the common split, and I build leakage-controlled protocols as standard.</p>
+        <h3>Does the test set remember training?</h3>
+        <p>An image-level split of HAM10000 leaks 39.49% of its test images through shared lesions, and file hashing almost entirely misses it. In my skin disease data, age, sex and lesion location alone reached 81.9% accuracy under the leaky split: a cheap test for patient overlap.</p>
       </article>
       <article class="card spot reveal">
         <svg class="viz" viewBox="0 0 70 52" fill="none"><path d="M2 50 L68 2" stroke="#5a6273" stroke-dasharray="3 3"/><path d="M2 50 L14 44 L26 34 L38 26 L50 13 L68 4" stroke="#5eead4" stroke-width="1.6"/></svg>
         <span class="idx">02</span>
-        <h3>Is the confidence earned?</h3>
-        <p>Calibration and uncertainty, measured next to accuracy. When a model moves to a new site, I want an audit that certifies it still meets a clinical target, using only a few hundred labeled cases.</p>
+        <h3>Can the decision be certified?</h3>
+        <p>SafeRefer grades a few hundred random images at a new hospital and uses an exact hypergeometric test to certify a referral cutoff. Bootstrap, Wald and conformal re-tuning broke their 5% error promise in most settings; SafeRefer never exceeded 4.1%.</p>
       </article>
       <article class="card spot reveal">
         <svg class="viz" viewBox="0 0 70 52"><g fill="#6d4aff"><rect x="2" y="2" width="12" height="12" rx="2" opacity=".2"/><rect x="16" y="2" width="12" height="12" rx="2" opacity=".35"/><rect x="30" y="2" width="12" height="12" rx="2" opacity=".2"/><rect x="2" y="16" width="12" height="12" rx="2" opacity=".35"/><rect x="16" y="16" width="12" height="12" rx="2" fill="#5eead4"/><rect x="30" y="16" width="12" height="12" rx="2" fill="#4f7cff" opacity=".8"/><rect x="2" y="30" width="12" height="12" rx="2" opacity=".2"/><rect x="16" y="30" width="12" height="12" rx="2" fill="#4f7cff" opacity=".6"/><rect x="30" y="30" width="12" height="12" rx="2" opacity=".35"/></g></svg>
         <span class="idx">03</span>
-        <h3>Does the explanation reflect the evidence?</h3>
-        <p>I proved that three common long-tail corrections change predictions while leaving Grad-CAM exactly unchanged. An explanation that cannot move cannot tell us what changed.</p>
+        <h3>Does the explanation show the evidence?</h3>
+        <p>I proved that three standard long-tail corrections raise rare-class recall while leaving Grad-CAM exactly unchanged. All 286 wrong-to-right corrections came with the same evidence as before. The map changed only because it showed a different class.</p>
       </article>
     </div>
   </div>
@@ -324,11 +362,11 @@
     </div>
     <div class="pubs">
       <article class="pub reveal" data-k="peer">
-        <div class="venue">IEEE CSDE 2026<br><span class="st acc">Accepted</span></div>
+        <div class="venue">IEEE CSDE 2026<br><span class="st acc">Accepted &amp; presented</span></div>
         <div>
           <h4>Corrected Without Looking: Post-Hoc Long-Tail Rebalancing Leaves Model Evidence Provably Unchanged</h4>
           <div class="auth"><span class="me">A. Khondoker</span>, S. R. Nirob, M. G. S. Shakil, M. J. Rahman</div>
-          <p class="note">Proves that tau-normalisation, learnable weight scaling and post-hoc logit adjustment leave class-conditional Grad-CAM exactly unchanged for any linear-head classifier, verified over 47,952 comparisons on HAM10000. Introduces the Explanation Migration Index.</p>
+          <p class="note">Tau-normalisation, learnable weight scaling and post-hoc logit adjustment only scale or shift a linear head, so class-conditional Grad-CAM cannot change. Across 47,952 comparisons on four ViT-S/16 classifiers, the change stayed below 2.9 &times; 10<sup>-6</sup>. Introduces the Explanation Migration Index.</p>
         </div>
       </article>
       <article class="pub reveal" data-k="peer">
@@ -336,22 +374,31 @@
         <div>
           <h4>Uncertainty-Aware and Explainable Feature-Level Ensembles for CT-Based Kidney Stone Detection</h4>
           <div class="auth"><span class="me">A. Khondoker</span>, F. A. Richi, S. B. Islam, K. Tanvir, D. J. Gomes, M. Rahman</div>
-          <p class="note">Undergraduate thesis. A feature-level ensemble of CNN backbones for slice-wise CT classification, with uncertainty estimation that flags the cases it is unsure about.</p>
+          <p class="note">Undergraduate thesis. A ResNet18 and DenseNet121 feature-level ensemble for slice-wise CT classification, with Monte Carlo dropout to flag uncertain cases for review.</p>
         </div>
       </article>
       <article class="pub reveal" data-k="peer">
-        <div class="venue">ICCIT 2026<br><span class="st acc">Conditionally accepted</span></div>
+        <div class="venue">IEEE ICCIT 2026<br><span class="st acc">Conditionally accepted</span></div>
         <div>
-          <h4>SkinDisNet-H: A Dual-Attention CNN-Transformer for Skin Disease Classification</h4>
+          <h4>SkinDisNet-H: Fusion-Dependent Error Detectability in Clinical Skin Disease Classification? A Patient-Disjoint Evaluation</h4>
           <div class="auth"><span class="me">A. Khondoker</span>, E. Kanon, M. S. Al Huda, C. I. Teran Valadez, T. Bhuiyan</div>
-          <p class="note">EfficientNetV2-S and Swin-Tiny fused through learned cross-attention; 84.82% accuracy at ECE 0.087 on a Bangladeshi clinical dataset.</p>
+          <p class="note">1,710 photos of 416 patients. Under a random image split, 87.5 to 91.1% of test images had the same patient in training. Keeping patients disjoint dropped accuracy from 81.2 to 84.8% to 46.1%, error-detection AUROC from about 0.85 to 0.68, and erased the model's apparent edge in spotting its own errors.</p>
+        </div>
+      </article>
+      <article class="pub reveal" data-k="review">
+        <div class="venue">International Journal of Retina and Vitreous<br><span class="st rev">Under review</span></div>
+        <div>
+          <h4>Certifying the Referral Sensitivity of Diabetic Retinopathy AI at a New Hospital: An Exact Audit of a Few Hundred Randomly Graded Images</h4>
+          <div class="auth"><span class="me">A. Khondoker</span>, S. M. Hossain, D. J. Gomes, M. Rahman</div>
+          <p class="note">SafeRefer. A DINOv2 model trained on APTOS 2019, audited 1,000 times per setting on DDR, IDRiD and EyePACS. Returns a cutoff with sensitivity of at least 0.90 at 95% confidence on the audited batch, a certified verdict that capacity cannot meet the target, or a request for more grades.</p>
         </div>
       </article>
       <article class="pub reveal" data-k="review">
         <div class="venue">Health Informatics Journal<br><span class="st rev">Under review</span></div>
         <div>
-          <h4>CardioRisk AI: CatBoost-Based Explainable Machine Learning for Heart Disease Prediction from Clinical Data</h4>
+          <h4>An Explainable Machine-Learning Framework for Heart Attack Classification with a Deployed Web Application and Proposed Hospital-System Integration</h4>
           <div class="auth"><span class="me">A. Khondoker</span>, E. Kanon, M. S. Al Huda, M. A. Ali, S. M. Shaharum</div>
+          <p class="note">CardioRisk AI. A leakage-free pipeline on 1,319 hospital records, Platt-calibrated, explained with SHAP and LIME, and deployed as a Streamlit app. Removing troponin and CK-MB dropped ROC AUC from 0.98 to 0.59, showing how much the model rests on two markers that already diagnose the outcome.</p>
         </div>
       </article>
       <article class="pub reveal" data-k="review">
@@ -359,13 +406,6 @@
         <div>
           <h4>DSMAN: Dual-Stream Morphological Attention with Gated Cross-Stream Interaction for Explainable Nail Pathology Recognition</h4>
           <div class="auth">S. R. Nirob, <span class="me">A. Khondoker</span>, M. O. Patwary, P. R. Das, M. R. Islam, M. S. Islam, N. Ahmed, F. Ahmed</div>
-        </div>
-      </article>
-      <article class="pub reveal" data-k="review">
-        <div class="venue">ICCIT 2026<br><span class="st rev">Under review</span></div>
-        <div>
-          <h4>A Stability-Aware Elastic-Net System for Calibrated Breast Cancer Classification and Web Inference</h4>
-          <div class="auth">E. Kanon, <span class="me">A. Khondoker</span>, M. S. Al Huda, M. A. Ali, M. M. M. Islam</div>
         </div>
       </article>
     </div>
@@ -378,15 +418,51 @@
     <h2 class="title reveal">On the <em>bench</em> now.</h2>
     <div class="now">
       <article class="card spot reveal">
-        <span class="pill"><i></i>Submitted</span>
-        <h3>SafeRefer</h3>
-        <p>A diabetic retinopathy model kept an AUROC of 0.93 at a new site, yet the referral threshold it carried from training caught only 32% of referable images there. SafeRefer is an audit in which the new site grades a few hundred random images and an exact test certifies a threshold that meets a stated sensitivity target with stated confidence.</p>
+        <span class="pill"><i></i>In progress</span>
+        <h3>Flip-priced decisions</h3>
+        <div class="sub">Dermoscopy &middot; model updating &middot; external validation</div>
+        <p>Correcting a deployed skin lesion classifier for class imbalance finds more rare cancers, but it also overturns predictions the classifier had right, and clinicians already rely on those. Flip-priced decisions is a single decision rule that prices both the clinical cost of an error and the cost of overturning a correct prediction, with no retraining. I am testing it against eight long-tail corrections on nine HAM10000-trained classifiers, internally and at two external hospitals, one under a registered analysis plan.</p>
       </article>
       <article class="card spot reveal">
         <span class="pill"><i></i>In preparation</span>
         <h3>PLASMA</h3>
-        <p>Supervising a transformer's attention with expert tumor masks on brain MRI. The attention lines up with the tumor far better, with no loss in accuracy, which raises the harder question: does the model actually rely on what it points to?</p>
+        <div class="sub">Brain tumor MRI &middot; attention supervision</div>
+        <p>Without supervision, a Swin-Tiny classifier reached 99.4% accuracy while its attention barely touched the tumor (IoU 0.029). Training attention on expert masks raised the overlap to 0.404 with no loss in accuracy, and it localized better than Grad-CAM. Yet the decision barely used it. Lesion masks make attention a good pointer; whether the model relies on it has to be tested separately.</p>
       </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="next">
+  <div class="wrap">
+    <span class="label reveal">Where this is going</span>
+    <h2 class="title reveal">So far I certify one finding, at one site, <em>once</em>.</h2>
+    <p class="intro reveal">A hospital that deploys a model needs more than that. These are the questions I want my PhD to answer.</p>
+    <div class="next-list">
+      <div class="q reveal">
+        <div class="n">01</div>
+        <h3>When does a site need labels at all?</h3>
+        <p>A label-free signal, such as distance from the audited batch, that predicts a loss of sensitivity and tells a hospital when to spend its grading budget.</p>
+      </div>
+      <div class="q reveal">
+        <div class="n">02</div>
+        <h3>Can one audit cover many findings?</h3>
+        <p>A triage model may flag dozens of conditions, each with its own cutoff. For a finding in 1% of scans, a simultaneous guarantee needs thousands of random scans. Enriched sampling, reweighted to stay unbiased, could make it affordable.</p>
+      </div>
+      <div class="q reveal">
+        <div class="n">03</div>
+        <h3>Can a guarantee survive change?</h3>
+        <p>Scanners and patients drift after deployment. Anytime-valid confidence sequences stay valid however often a clinic checks, so a certificate could be renewed rather than reissued.</p>
+      </div>
+      <div class="q reveal">
+        <div class="n">04</div>
+        <h3>Does a multimodal model use the context it is given?</h3>
+        <p>Certifying how often a model's output changes when the clinical context should change it, and how often it stays put when it should not.</p>
+      </div>
+    </div>
+    <div class="vision reveal">
+      <span class="label">The long run</span>
+      <p>A research organization that builds early-detection tools for silent diseases, each able to say <em>when its own normal result should not reassure a patient</em>.</p>
     </div>
   </div>
 </section>
@@ -400,10 +476,21 @@
       <div class="t-item reveal">
         <div class="t-when">Mar 2026 &rarr; now</div>
         <h3>Artificial Intelligence Research &amp; Innovation Lab</h3>
-        <div class="role">Research Assistant, previously Research Intern &middot; Dhaka</div>
+        <div class="role">Research Assistant, previously Research Intern &middot; Dhaka &middot; with Md. Sadi Al Huda</div>
         <ul>
-          <li>Explainable models for clinical imaging and tabular data, from CNN-Transformer hybrids for dermatology to calibrated gradient-boosting and Elastic-Net pipelines for cardiac and oncological risk.</li>
-          <li>Responsible for the reliability side of evaluation: leakage-controlled splitting, calibration, uncertainty estimation and attribution with SHAP, LIME and Grad-CAM.</li>
+          <li>Led PLASMA, supervising Swin transformer attention with expert tumor masks on brain MRI, tested externally on BraTS and UPenn-GBM.</li>
+          <li>Audited the BRISC brain MRI data with perceptual hashing and found that 66.8% of a widely used Kaggle dataset are exact copies of BRISC images, so it cannot serve as an external test set.</li>
+          <li>Designed SkinDisNet-H and re-evaluated it patient-disjoint across 51 training runs.</li>
+          <li>Built CardioRisk AI, a calibrated heart attack classifier deployed as a Streamlit app.</li>
+        </ul>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-when">2026</div>
+        <h3>Independent research</h3>
+        <div class="role">With AIUB faculty and students</div>
+        <ul>
+          <li>SafeRefer: designed and coded an exact audit that certifies a diabetic retinopathy model's referral sensitivity at a new hospital.</li>
+          <li>Proved that post-hoc long-tail corrections leave Grad-CAM evidence unchanged, and introduced the Explanation Migration Index.</li>
         </ul>
       </div>
       <div class="t-item reveal">
@@ -411,8 +498,9 @@
         <h3>American International University-Bangladesh</h3>
         <div class="role">B.Sc. in Computer Science and Engineering &middot; CGPA 3.78/4.00</div>
         <ul>
-          <li>Dean's List in three semesters; Cum Laude Medal.</li>
-          <li>Undergraduate thesis on uncertainty-aware kidney stone detection from CT, published at IEEE QPAIN 2026.</li>
+          <li>Thesis (A+) on uncertainty-aware kidney stone detection from CT, published at IEEE QPAIN 2026.</li>
+          <li>A+ in Machine Learning, Introduction to Data Science, and Computational Statistics &amp; Probability.</li>
+          <li>Cum Laude Medal; Dean's List in three semesters.</li>
         </ul>
       </div>
     </div>
@@ -423,6 +511,7 @@
   <div class="wrap">
     <span class="label reveal">Contact</span>
     <h2 class="reveal">Let's <em>talk</em>.</h2>
+    <p class="sub reveal">If you work on evaluation, calibration or deployment of medical imaging models, I would be glad to hear from you.</p>
     <a class="mail magnetic reveal" href="mailto:abdullahkhondoker007@gmail.com">abdullahkhondoker007@gmail.com</a>
     <div class="socials reveal">
       <a href="https://scholar.google.com/citations?user=CByf8YkAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
@@ -445,13 +534,13 @@
   const progress = document.getElementById("progress");
   const navLinks = [...document.querySelectorAll("nav a.link")];
   const sections = navLinks.map(a => document.querySelector(a.getAttribute("href")));
+  const tl = document.getElementById("timeline"), bar = document.getElementById("tbar");
   function onScroll() {
     const max = doc.scrollHeight - innerHeight;
     progress.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
     let cur = -1;
     sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * 0.4) cur = i; });
     navLinks.forEach((a, i) => a.classList.toggle("active", i === cur));
-    const tl = document.getElementById("timeline"), bar = document.getElementById("tbar");
     const r = tl.getBoundingClientRect();
     const p = Math.min(1, Math.max(0, (innerHeight * 0.75 - r.top) / r.height));
     bar.style.transform = `scaleY(${reduce ? 1 : p})`;
@@ -470,12 +559,12 @@
   const cio = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     const el = e.target, to = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0);
-    const fmt = v => el.dataset.fmt === "int" ? Math.round(v).toLocaleString("en-US") : v.toFixed(dec);
+    const fmt = v => v.toFixed(dec);
     if (reduce) { el.textContent = fmt(to); cio.unobserve(el); return; }
-    const t0 = performance.now(), dur = 1800;
+    const from = dec ? 1 : 100, t0 = performance.now(), dur = 1600;
     (function step(t) {
-      const k = Math.min(1, (t - t0) / dur), eased = 1 - Math.pow(1 - k, 4);
-      el.textContent = fmt(to * eased);
+      const k = Math.min(1, (t - t0) / dur), eased = 1 - Math.pow(1 - k, 3);
+      el.textContent = fmt(from + (to - from) * eased);
       if (k < 1) requestAnimationFrame(step);
     })(t0);
     cio.unobserve(el);
@@ -487,10 +576,9 @@
   if (!reduce) {
     let pi = 0, ci = phrases[0].length, del = true;
     setTimeout(function tick() {
-      const w = phrases[pi];
       if (del) { ci--; if (ci === 0) { del = false; pi = (pi + 1) % phrases.length; } }
       else { ci++; }
-      rot.textContent = phrases[pi].slice(0, ci) || " ";
+      rot.textContent = phrases[pi].slice(0, ci) || "\u00a0";
       let wait = del ? 38 : 70;
       if (!del && ci === phrases[pi].length) { del = true; wait = 2300; }
       setTimeout(tick, wait);
@@ -513,11 +601,10 @@
 
   const portrait = document.getElementById("portrait");
   const tilesEl = document.getElementById("tiles");
-  const tok = document.getElementById("tokCount");
   const COLS = 6, ROWS = 8, N = COLS * ROWS;
   const img = new Image();
   img.onload = () => {
-    if (reduce) { portrait.classList.add("done"); tok.textContent = N + " / " + N + " tokens"; return; }
+    if (reduce) { portrait.classList.add("done"); return; }
     const order = [...Array(N).keys()].sort(() => Math.random() - 0.5);
     for (let i = 0; i < N; i++) {
       const t = document.createElement("div");
@@ -528,15 +615,9 @@
       tilesEl.appendChild(t);
     }
     requestAnimationFrame(() => requestAnimationFrame(() => portrait.classList.add("assembling")));
-    const t0 = performance.now() + 700;
-    (function count(t) {
-      const n = Math.max(0, Math.min(N, Math.floor((t - t0) / 32)));
-      tok.textContent = n + " / " + N + " tokens";
-      if (n < N) requestAnimationFrame(count);
-    })(performance.now());
     setTimeout(() => portrait.classList.add("done"), 700 + N * 32 + 800);
   };
-  img.onerror = () => { portrait.classList.add("no-photo"); tok.textContent = "photo.jpg missing"; };
+  img.onerror = () => { portrait.classList.add("no-photo"); };
   img.src = "photo.jpg";
 
   if (fine && !reduce) {
@@ -571,7 +652,7 @@
     document.addEventListener("pointerleave", () => { document.body.classList.remove("has-cursor"); shown = false; });
     addEventListener("pointerdown", () => ring.classList.add("is-down"));
     addEventListener("pointerup", () => ring.classList.remove("is-down"));
-    document.querySelectorAll("a, button, .pub, .card, .portrait").forEach(el => {
+    document.querySelectorAll("a, button, .pub, .card, .portrait, .q").forEach(el => {
       el.addEventListener("pointerenter", () => ring.classList.add("is-hover"));
       el.addEventListener("pointerleave", () => ring.classList.remove("is-hover"));
     });
@@ -630,13 +711,8 @@
         const n = 0.06 * (0.5 + 0.5 * Math.sin(c * 0.7 + r * 1.3 + t / 900));
         field[i] = Math.max(field[i] * 0.955, g * 0.95, n);
         const v = field[i];
-        if (v < 0.07) {
-          ctx.globalAlpha = 0.05;
-          ctx.fillStyle = "#3a4152";
-        } else {
-          ctx.globalAlpha = Math.min(1, v * 0.9);
-          ctx.fillStyle = lut[Math.min(255, Math.floor(v * 255))];
-        }
+        if (v < 0.07) { ctx.globalAlpha = 0.05; ctx.fillStyle = "#3a4152"; }
+        else { ctx.globalAlpha = Math.min(1, v * 0.9); ctx.fillStyle = lut[Math.min(255, Math.floor(v * 255))]; }
         ctx.fillRect(c * CELL + GAP / 2, r * CELL + GAP / 2, CELL - GAP, CELL - GAP);
       }
     }
