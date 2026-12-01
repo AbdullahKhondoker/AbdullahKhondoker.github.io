@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdullah Khondoker</title>
+<meta name="description" content="Abdullah Khondoker: research on trustworthy and interpretable machine learning for medical imaging and clinical data.">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --text: #1f2328;
+    --muted: #5b626b;
+    --rule: #e3e0d8;
+    --accent: #1d4e89;
+    --tag-bg: #eef2f7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15171a;
+      --text: #e6e6e3;
+      --muted: #9aa1a9;
+      --rule: #2b2f34;
+      --accent: #7fb0ea;
+      --tag-bg: #1f2833;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.65 Georgia, "Iowan Old Style", "Times New Roman", serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 64px 24px 48px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  header h1 {
+    font-size: 2.1rem;
+    font-weight: normal;
+    letter-spacing: -0.01em;
+    margin: 0 0 4px;
+  }
+  .role { color: var(--muted); margin: 0 0 14px; }
+  .links { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 0.92rem; }
+  .links a { margin-right: 18px; }
+  h2 {
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 6px;
+    margin: 48px 0 18px;
+  }
+  p { margin: 0 0 14px; }
+  .pub { margin: 0 0 22px; }
+  .pub-title { font-weight: bold; }
+  .pub-authors, .pub-venue { display: block; }
+  .pub-venue { color: var(--muted); font-style: italic; }
+  .pub-note { display: block; font-size: 0.95rem; margin-top: 4px; }
+  .me { text-decoration: underline; text-underline-offset: 2px; }
+  .tag {
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 0.72rem;
+    font-style: normal;
+    background: var(--tag-bg);
+    color: var(--accent);
+    border-radius: 3px;
+    padding: 1px 6px;
+    margin-left: 6px;
+    white-space: nowrap;
+  }
+  .entry { display: flex; justify-content: space-between; gap: 16px; }
+  .entry .when { color: var(--muted); white-space: nowrap; font-size: 0.95rem; }
+  ul { padding-left: 20px; margin: 4px 0 18px; }
+  li { margin-bottom: 4px; }
+  h3 { font-size: 1rem; margin: 26px 0 10px; color: var(--muted); font-weight: normal; font-style: italic; }
+  footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--rule); padding-top: 14px; }
+  @media (max-width: 560px) {
+    main { padding-top: 40px; }
+    .entry { flex-direction: column; gap: 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Abdullah Khondoker</h1>
+  <p class="role">Research Assistant, Artificial Intelligence Research &amp; Innovation Lab, Dhaka</p>
+  <div class="links">
+    <a href="mailto:abdullahkhondoker007@gmail.com">Email</a>
+    <a href="https://github.com/AbdullahKhondoker">GitHub</a>
+    <a href="cv.pdf">CV</a>
+  </div>
+</header>
+
+<section>
+  <h2>About</h2>
+  <p>I study when a machine learning model can be trusted. A model can report a high score and still fail the patients who rely on it, so most of my work is about checking what a score actually promises: data splits that do not leak, calibration and uncertainty that hold up, and explanations that reflect what the model relies on.</p>
+  <p>My most recent paper proves that three widely used post-hoc long-tail corrections change a classifier's predictions while leaving its Grad-CAM evidence exactly unchanged. I am now working on small labeled audits that certify whether a deployed model still meets its clinical target at a new site.</p>
+  <p>I graduated in April 2026 with a B.Sc. in Computer Science and Engineering from American International University-Bangladesh (CGPA 3.78/4.00). I am applying to PhD programs for Fall 2027.</p>
+</section>
+
+<section>
+  <h2>Publications</h2>
+
+  <h3>Peer-reviewed</h3>
+
+  <div class="pub">
+    <span class="pub-title">Corrected Without Looking: Post-Hoc Long-Tail Rebalancing Leaves Model Evidence Provably Unchanged</span>
+    <span class="pub-authors"><span class="me">A. Khondoker</span>, S. R. Nirob, M. G. S. Shakil, M. J. Rahman</span>
+    <span class="pub-venue">IEEE CSDE 2026<span class="tag">Accepted</span></span>
+    <span class="pub-note">Proves that tau-normalisation, learnable weight scaling and post-hoc logit adjustment leave class-conditional Grad-CAM exactly unchanged for any linear-head classifier, verified over 47,952 comparisons on HAM10000. Shows that a naive image-level split leaks 39.49% of test images through shared lesion identifiers.</span>
+  </div>
+
+  <div class="pub">
+    <span class="pub-title">Uncertainty-Aware and Explainable Feature-Level Ensembles for CT-Based Kidney Stone Detection</span>
+    <span class="pub-authors"><span class="me">A. Khondoker</span>, F. A. Richi, S. B. Islam, K. Tanvir, D. J. Gomes, M. Rahman</span>
+    <span class="pub-venue">IEEE QPAIN 2026<span class="tag">Published</span></span>
+    <span class="pub-note">Undergraduate thesis. Feature-level ensemble of CNN backbones for slice-wise CT classification, with uncertainty estimation that flags unsure cases.</span>
+  </div>
+
+  <div class="pub">
+    <span class="pub-title">SkinDisNet-H: A Dual-Attention CNN-Transformer for Skin Disease Classification</span>
+    <span class="pub-authors"><span class="me">A. Khondoker</span>, E. Kanon, M. S. Al Huda, C. I. Teran Valadez, T. Bhuiyan</span>
+    <span class="pub-venue">ICCIT 2026<span class="tag">Conditionally accepted</span></span>
+    <span class="pub-note">EfficientNetV2-S and Swin-Tiny fused through learned cross-attention; 84.82% accuracy at ECE 0.087 on a Bangladeshi clinical dataset.</span>
+  </div>
+
+  <h3>Under review</h3>
+
+  <div class="pub">
+    <span class="pub-title">CardioRisk AI: CatBoost-Based Explainable Machine Learning for Heart Disease Prediction from Clinical Data</span>
+    <span class="pub-authors"><span class="me">A. Khondoker</span>, E. Kanon, M. S. Al Huda, M. A. Ali, S. M. Shaharum</span>
+    <span class="pub-venue">Health Informatics Journal (SAGE)</span>
+  </div>
+
+  <div class="pub">
+    <span class="pub-title">DSMAN: Dual-Stream Morphological Attention with Gated Cross-Stream Interaction for Explainable Nail Pathology Recognition</span>
+    <span class="pub-authors">S. R. Nirob, <span class="me">A. Khondoker</span>, M. O. Patwary, P. R. Das, M. R. Islam, M. S. Islam, N. Ahmed, F. Ahmed</span>
+    <span class="pub-venue">Array (Elsevier)</span>
+  </div>
+
+  <div class="pub">
+    <span class="pub-title">A Stability-Aware Elastic-Net System for Calibrated Breast Cancer Classification and Web Inference</span>
+    <span class="pub-authors">E. Kanon, <span class="me">A. Khondoker</span>, M. S. Al Huda, M. A. Ali, M. M. M. Islam</span>
+    <span class="pub-venue">ICCIT 2026</span>
+  </div>
+</section>
+
+<section>
+  <h2>Current work</h2>
+  <ul>
+    <li><strong>SafeRefer</strong> (first author, submitted). A diabetic retinopathy model kept an AUROC of 0.93 at a new site, yet the referral threshold it carried from training caught only 32% of referable images there. SafeRefer is an audit in which the new site grades a few hundred random images and an exact test certifies a threshold that meets a stated sensitivity target with stated confidence.</li>
+    <li><strong>PLASMA</strong> (in preparation). Supervising a transformer's attention with expert tumor masks on brain MRI, and testing whether a model that points to the tumor actually relies on it.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Experience</h2>
+  <div class="entry">
+    <div><strong>Artificial Intelligence Research &amp; Innovation Lab</strong>, Dhaka<br>Research Assistant; previously Research Intern</div>
+    <div class="when">Mar 2026 to present</div>
+  </div>
+  <ul>
+    <li>Explainable models for clinical imaging and tabular data, from CNN-Transformer hybrids for dermatology to calibrated gradient-boosting and Elastic-Net pipelines for cardiac and oncological risk.</li>
+    <li>Responsible for the reliability side of evaluation: leakage-controlled splitting, calibration, uncertainty estimation and attribution (SHAP, LIME, Grad-CAM).</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <div class="entry">
+    <div><strong>American International University-Bangladesh</strong><br>B.Sc. in Computer Science and Engineering, CGPA 3.78/4.00</div>
+    <div class="when">2022 to 2026</div>
+  </div>
+  <ul>
+    <li>Dean's List, three semesters; Cum Laude Medal</li>
+  </ul>
+</section>
+
+<footer>Last updated December 2026</footer>
+
+</main>
+</body>
+</html>
