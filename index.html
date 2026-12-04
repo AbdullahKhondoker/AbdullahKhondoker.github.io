@@ -378,7 +378,7 @@
         </div>
       </article>
       <article class="pub reveal" data-k="peer">
-        <div class="venue">IEEE ICCIT 2026<br><span class="st acc">Conditionally accepted</span></div>
+        <div class="venue">IEEE ICCIT 2026<br><span class="st acc">Accepted &middot; poster</span></div>
         <div>
           <h4>SkinDisNet-H: Fusion-Dependent Error Detectability in Clinical Skin Disease Classification? A Patient-Disjoint Evaluation</h4>
           <div class="auth"><span class="me">A. Khondoker</span>, E. Kanon, M. S. Al Huda, C. I. Teran Valadez, T. Bhuiyan</div>
@@ -408,6 +408,14 @@
           <div class="auth">S. R. Nirob, <span class="me">A. Khondoker</span>, M. O. Patwary, P. R. Das, M. R. Islam, M. S. Islam, N. Ahmed, F. Ahmed</div>
         </div>
       </article>
+      <article class="pub reveal" data-k="review">
+        <div class="venue">Diagnostic and Prognostic Research<br><span class="st rev">Submitted</span></div>
+        <div>
+          <h4>Flip-Priced Decisions Miss Fewer Critical Skin Lesions than Standard Corrections of Dermoscopy Classifiers: Retrospective External Validation</h4>
+          <div class="auth"><span class="me">A. Khondoker</span>, P. R. Das, S. R. Nirob, N. Ahmed, F. Ahmed, M. S. Islam</div>
+          <p class="note">A decision rule that corrects a deployed dermoscopy classifier without retraining, pricing both the clinical cost of each error and the cost of overturning a correct prediction. At an external hospital, under a plan registered before data access, it missed 111 critical lesions per 1,000 images against 170 for the best of eight standard corrections.</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -418,10 +426,10 @@
     <h2 class="title reveal">On the <em>bench</em> now.</h2>
     <div class="now">
       <article class="card spot reveal">
-        <span class="pill"><i></i>In progress</span>
+        <span class="pill"><i></i>Submitted</span>
         <h3>Flip-priced decisions</h3>
         <div class="sub">Dermoscopy &middot; model updating &middot; external validation</div>
-        <p>Correcting a deployed skin lesion classifier for class imbalance finds more rare cancers, but it also overturns predictions the classifier had right, and clinicians already rely on those. Flip-priced decisions is a single decision rule that prices both the clinical cost of an error and the cost of overturning a correct prediction, with no retraining. I am testing it against eight long-tail corrections on nine HAM10000-trained classifiers, internally and at two external hospitals, one under a registered analysis plan.</p>
+        <p>Correcting a deployed skin lesion classifier for class imbalance finds more rare cancers, but it also overturns predictions the classifier had right, and clinicians already rely on those. Flip-priced decisions is a single decision rule that prices both the clinical cost of an error and the cost of overturning a correct prediction, with no retraining. I tested it against eight long-tail corrections on nine HAM10000-trained classifiers, internally and at two external hospitals. At the hospital analyzed under a registered plan, it missed 111 critical lesions per 1,000 images against 170 for the best standard correction, and overturned 24 correct predictions against 40.</p>
       </article>
       <article class="card spot reveal">
         <span class="pill"><i></i>In preparation</span>
@@ -480,7 +488,7 @@
         <ul>
           <li>Led PLASMA, supervising Swin transformer attention with expert tumor masks on brain MRI, tested externally on BraTS and UPenn-GBM.</li>
           <li>Audited the BRISC brain MRI data with perceptual hashing and found that 66.8% of a widely used Kaggle dataset are exact copies of BRISC images, so it cannot serve as an external test set.</li>
-          <li>Designed SkinDisNet-H and re-evaluated it patient-disjoint across 51 training runs.</li>
+          <li>Designed SkinDisNet-H and re-evaluated it patient-disjoint across 51 training runs; accepted at IEEE ICCIT 2026.</li>
           <li>Built CardioRisk AI, a calibrated heart attack classifier deployed as a Streamlit app.</li>
         </ul>
       </div>
@@ -491,6 +499,7 @@
         <ul>
           <li>SafeRefer: designed and coded an exact audit that certifies a diabetic retinopathy model's referral sensitivity at a new hospital.</li>
           <li>Proved that post-hoc long-tail corrections leave Grad-CAM evidence unchanged, and introduced the Explanation Migration Index.</li>
+          <li>Proposed flip-priced decisions, which correct a deployed dermoscopy classifier without retraining, validated externally under a pre-registered analysis plan.</li>
         </ul>
       </div>
       <div class="t-item reveal">
