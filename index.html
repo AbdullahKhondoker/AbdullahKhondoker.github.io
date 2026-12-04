@@ -148,11 +148,14 @@
   .st.rev { background: rgba(141,149,165,.13); color: var(--muted); }
   .pub h4 { font: 400 25px/1.25 var(--serif); transition: color .25s; }
   .pub:hover h4 { color: var(--hot); }
+  .pub h4 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
   .pub .auth { font-size: 14px; color: var(--faint); margin-top: 8px; }
   .pub .auth .me { color: var(--text); }
   .pub .note { font-size: 15px; color: var(--muted); margin-top: 12px; max-width: 72ch; }
   .pub::after { content: ""; position: absolute; left: 0; top: -1px; height: 1px; width: 0; background: var(--hot); transition: width .6s var(--ease); }
   .pub:hover::after { width: 100%; }
+  .pub .xlink { display: inline-block; margin-top: 10px; font-size: 12px; color: var(--hot); border-bottom: 1px solid transparent; transition: border-color .25s; }
+  .pub .xlink:hover { border-bottom-color: var(--hot); }
 
   .now { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
   .now .card h3 { margin-top: 18px; }
@@ -370,9 +373,9 @@
         </div>
       </article>
       <article class="pub reveal" data-k="peer">
-        <div class="venue">IEEE QPAIN 2026<br><span class="st pubd">Published</span></div>
+        <div class="venue">IEEE QPAIN 2026<br><span class="st pubd">Published</span><br><a class="xlink" href="https://ieeexplore.ieee.org/document/11546296/" target="_blank" rel="noopener">IEEE Xplore &nearr;</a></div>
         <div>
-          <h4>Uncertainty-Aware and Explainable Feature-Level Ensembles for CT-Based Kidney Stone Detection</h4>
+          <h4><a href="https://ieeexplore.ieee.org/document/11546296/" target="_blank" rel="noopener">Uncertainty-Aware and Explainable Feature-Level Ensembles for CT-Based Kidney Stone Detection</a></h4>
           <div class="auth"><span class="me">A. Khondoker</span>, F. A. Richi, S. B. Islam, K. Tanvir, D. J. Gomes, M. Rahman</div>
           <p class="note">Undergraduate thesis. A ResNet18 and DenseNet121 feature-level ensemble for slice-wise CT classification, with Monte Carlo dropout to flag uncertain cases for review.</p>
         </div>
