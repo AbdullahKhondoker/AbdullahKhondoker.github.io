@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdullah Khondoker</title>
+<meta name="description" content="Abdullah Khondoker works on trustworthy machine learning for medical imaging: calibration, leakage-free evaluation, certified decisions and faithful explanations.">
+<meta name="theme-color" content="#a9cfdd">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://abdullahkhondoker.github.io/">
+<meta property="og:title" content="Abdullah Khondoker">
+<meta property="og:description" content="I build medical AI that is honest about what it knows.">
+<meta property="og:image" content="https://abdullahkhondoker.github.io/photo.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a9cfdd'/%3E%3Ccircle cx='16' cy='19' r='8' fill='%23f7b91d'/%3E%3Crect y='20' width='32' height='12' fill='%230b3140'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/eb-garamond@5.3.1/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/eb-garamond@5.3.1/wght-italic.css">
+<style>
+  :root {
+    --ink: #0b3140;
+    --sea: #0b3140;
+    --deep: #072530;
+    --sky: #a9cfdd;
+    --haze: #edf4f3;
+    --sun: #f7b91d;
+    --coral: #ff7354;
+    --soft: #41606b;
+    --line: rgba(11,49,64,.2);
+    --pad: clamp(20px, 5vw, 84px);
+    --gap: clamp(88px, 12vw, 176px);
+    --serif: "EB Garamond Variable", "EB Garamond", Garamond, "Times New Roman", Times, serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { font: 400 21px/1.5 var(--serif); color: var(--ink); background: var(--haze); font-variant-numeric: lining-nums; overflow-x: clip; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--sun); outline-offset: 4px; border-radius: 2px; }
+  img { display: block; max-width: 100%; }
+  h2 { font-weight: 400; font-size: clamp(42px, 6.2vw, 92px); line-height: 1; text-wrap: balance; }
+  h3 { font-weight: 500; font-size: clamp(25px, 2.1vw, 31px); line-height: 1.16; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  .nb { white-space: nowrap; }
+  sup { font-size: .68em; line-height: 0; }
+  .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: #fff; padding: 12px 18px; z-index: 20; }
+  .skip:focus { left: 12px; top: 12px; }
+
+  .flight { position: relative; }
+  #patients { position: sticky; top: 0; display: block; width: 100%; height: 100vh; margin-bottom: -100vh; z-index: 3; pointer-events: none; }
+
+  .hero { position: relative; min-height: 100vh; min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; padding: 26px var(--pad) 30px; background: linear-gradient(180deg, #9cc8d9 0%, #c3dee4 38%, #e6eee4 68%, #fbe6ab 100%); }
+  .top { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 6px 30px; position: relative; z-index: 5; font-size: 20px; }
+  .top a { text-decoration: none; padding: 4px 0; }
+  .top a:hover { text-decoration: underline; }
+  .stage { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); align-items: center; gap: 3vw; padding: 12px 0 30px; }
+  .who { position: relative; z-index: 5; }
+  h1 { font-weight: 400; font-size: clamp(60px, min(10.6vw, 19.5vh), 176px); line-height: .84; letter-spacing: -.045em; margin-left: -.04em; }
+  h1 span { display: block; }
+  .statement { font-size: clamp(25px, 2.35vw, 37px); line-height: 1.2; max-width: 21em; margin-top: 1.15em; letter-spacing: -.008em; }
+  .links { display: flex; flex-wrap: wrap; gap: 4px 26px; margin-top: 1.1em; }
+  .globe { position: relative; display: grid; place-items: center; min-height: min(74vh, 46vw); }
+  .portrait { position: relative; z-index: 2; height: min(46vh, 30vw); aspect-ratio: 3/4; border-radius: 50%; overflow: hidden; background: var(--sky); }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transform: scale(1.32); transform-origin: 50% 12%; }
+
+  .news { position: relative; z-index: 5; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 40px; list-style: none; font-size: 19px; line-height: 1.32; }
+  .news time { display: block; font-style: italic; }
+
+  .audit { position: relative; background: linear-gradient(180deg, var(--sea), var(--deep)); color: #e8f3f3; min-height: 100vh; align-content: center; padding: clamp(40px, 5vh, 72px) var(--pad); display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); grid-template-areas: "say disc" "use disc"; gap: 24px 5vw; }
+  .say { grid-area: say; position: relative; z-index: 5; }
+  .say h2 { font-size: clamp(42px, min(5vw, 8.6vh), 82px); max-width: 8em; }
+  .say p { margin-top: 18px; max-width: 29em; }
+  .use { grid-area: use; position: relative; z-index: 5; }
+  .disc { grid-area: disc; aspect-ratio: 1; width: 100%; max-width: 86vh; justify-self: end; align-self: center; }
+  .use label { display: flex; justify-content: space-between; align-items: baseline; max-width: 480px; }
+  .use output { font-size: 42px; line-height: 1; }
+  input[type=range] { -webkit-appearance: none; appearance: none; display: block; width: 100%; max-width: 480px; height: 40px; background: transparent; cursor: pointer; }
+  input[type=range]::-webkit-slider-runnable-track { height: 2px; background: rgba(232,243,243,.6); }
+  input[type=range]::-moz-range-track { height: 2px; background: rgba(232,243,243,.6); }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -13px; border-radius: 50%; background: var(--sun); border: 0; }
+  input[type=range]::-moz-range-thumb { width: 28px; height: 28px; border-radius: 50%; background: var(--sun); border: 0; }
+  input[type=range]:disabled { opacity: .45; cursor: default; }
+  .use .fine { font-size: 18px; line-height: 1.4; color: #b4cdd2; max-width: 480px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+  button { font: 500 21px/1 var(--serif); color: var(--ink); background: var(--sun); border: 0; border-radius: 999px; padding: 15px 26px 17px; cursor: pointer; }
+  button:hover { background: #ffcf52; }
+  button.quiet { background: transparent; color: #e8f3f3; box-shadow: inset 0 0 0 1.5px rgba(232,243,243,.6); }
+  button.quiet:hover { background: rgba(232,243,243,.12); }
+  button[hidden] { display: none; }
+  .verdict { margin-top: 18px; min-height: 8.4em; line-height: 1.4; max-width: 480px; }
+  .verdict + .fine { margin-top: 16px; }
+  .verdict strong { display: block; font-weight: 500; font-size: 34px; line-height: 1.1; margin-bottom: 4px; color: var(--sun); }
+  .verdict.bad strong { color: #ff9a82; }
+  .verdict.unsure strong { color: #e8f3f3; }
+
+  .band { padding: var(--gap) var(--pad) 0; }
+  .band:last-of-type { padding-bottom: var(--gap); }
+
+  .checks { margin-top: clamp(40px, 5vw, 76px); }
+  .check { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr) minmax(0, 1.2fr); gap: 10px 4vw; padding: 26px 0 34px; border-top: 1px solid var(--line); align-items: start; }
+  .check h3 { padding-top: 12px; }
+  .check .num { display: block; font-size: clamp(56px, 6vw, 92px); line-height: 1; letter-spacing: -.03em; }
+  .check .said .num { color: #6f8f99; }
+  .check .found .num { font-size: clamp(76px, 9.6vw, 150px); line-height: .84; }
+  .check p { font-size: 20px; line-height: 1.36; max-width: 23em; margin-top: 10px; }
+  .check .said p { color: var(--soft); }
+  .heads { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr) minmax(0, 1.2fr); gap: 4vw; padding-bottom: 12px; font-style: italic; color: var(--soft); }
+
+  .about { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 40px 6vw; align-items: start; }
+  .about .prose p + p { margin-top: 1em; }
+  .about .prose { font-size: 23px; }
+  .asks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 4vw; margin-top: clamp(56px, 7vw, 104px); }
+  .asks p { margin-top: 14px; }
+
+  .count { margin-top: 22px; font-size: 24px; }
+  .group { display: grid; grid-template-columns: minmax(0, .28fr) minmax(0, 1fr); gap: 20px 4vw; margin-top: clamp(48px, 5.5vw, 84px); }
+  .group > h3 { font-weight: 400; font-size: 31px; }
+  .group > h3 svg { display: block; width: 92px; height: auto; margin-bottom: 12px; }
+  .paper { padding: 24px 0 26px; border-top: 1px solid var(--line); scroll-margin-top: 24px; }
+  .paper h4 { font-weight: 500; font-size: clamp(25px, 2.1vw, 31px); line-height: 1.17; text-wrap: balance; max-width: 30em; }
+  .paper .by { margin-top: 10px; color: var(--soft); }
+  .paper .by b { font-weight: 500; color: var(--ink); }
+  .paper .where { margin-top: 2px; }
+  .paper .where i { font-style: italic; }
+  .paper:target h4 { text-decoration: underline; text-decoration-color: var(--sun); text-decoration-thickness: 4px; text-underline-offset: .16em; }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; width: fit-content; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; list-style: none; padding: 4px 0; }
+  summary::-webkit-details-marker { display: none; }
+  details p { max-width: 38em; padding-top: 6px; }
+
+  .path { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1fr); gap: 40px 6vw; margin-top: var(--gap); align-items: end; }
+  .path figure img { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 42%; }
+  .path figcaption { padding: 14px var(--pad) 0; font-style: italic; }
+  .steps { padding-right: var(--pad); }
+  .step { padding: 24px 0 28px; border-top: 1px solid var(--line); }
+  .steps h2 { margin-bottom: 44px; }
+  .step .when { font-style: italic; }
+  .step h3 { margin: 4px 0 6px; }
+  .step .role { color: var(--soft); }
+  .step .what { margin-top: 10px; max-width: 34em; }
+
+  .next { background: var(--sun); margin-top: var(--gap); padding: var(--gap) var(--pad); }
+  .next .intro { font-size: 27px; line-height: 1.32; max-width: 26em; margin-top: 28px; }
+  .items { display: grid; grid-template-columns: 1fr 1fr; gap: 52px 7vw; margin-top: clamp(48px, 6vw, 92px); }
+  .items p { margin-top: 10px; max-width: 32em; }
+  .vision { font-size: clamp(33px, 4.4vw, 66px); line-height: 1.1; margin-top: clamp(76px, 9vw, 140px); max-width: 21em; text-wrap: balance; }
+
+  .contact { display: grid; grid-template-columns: 48vw minmax(0, 1fr); background: linear-gradient(180deg, #d0dce8 0%, #ccd8e6 12.5%, #c2d2df 25%, #c6d7df 37.5%, #c7d9dd 50%, #c8d8d8 62.5%, #c5d7da 75%, #c3d5d5 87.5%, #bbcfcc 100%); }
+  .contact .sea img { width: 100%; height: 100%; min-height: 64vw; object-fit: cover; -webkit-mask-image: linear-gradient(90deg, #000 90%, transparent); mask-image: linear-gradient(90deg, #000 90%, transparent); }
+  .contact .words { padding: var(--gap) var(--pad) 34px 3vw; display: flex; flex-direction: column; }
+  .contact .words > p { margin-top: 26px; max-width: 27em; }
+  .contact .mail { font-size: clamp(22px, 2.15vw, 34px); overflow-wrap: anywhere; }
+  .foot { margin-top: auto !important; padding-top: 60px; font-size: 19px; }
+
+  .trouble { padding: 20vh var(--pad); max-width: 34em; }
+
+  @media (min-width: 861px) and (max-height: 780px) {
+    .stage { padding: 0 0 16px; }
+    .hero { padding-bottom: 18px; }
+    .audit { font-size: 18.5px; row-gap: 14px; padding-top: 26px; padding-bottom: 26px; }
+    .audit .say h2 { font-size: 46px; max-width: none; }
+    .audit .say p { margin-top: 10px; }
+    .audit .use .fine { font-size: 16.5px; }
+    .audit button { font-size: 19px; padding: 12px 22px 14px; }
+    .audit .verdict { margin-top: 12px; min-height: 7.4em; }
+    .audit .verdict strong { font-size: 28px; }
+    .audit .verdict + .fine { margin-top: 8px; }
+  }
+  @media (max-width: 860px) {
+    body { font-size: 20px; }
+    .top { justify-content: flex-start; gap: 2px 20px; }
+    .audit { min-height: 0; padding-top: 72px; padding-bottom: 72px; }
+    .stage { grid-template-columns: 1fr; gap: 0; padding-top: 34px; }
+    h1 { font-size: 18.6vw; }
+    .globe { min-height: 104vw; }
+    .portrait { height: 62vw; }
+    .news { grid-template-columns: 1fr; gap: 14px; }
+    .audit { grid-template-columns: 1fr; grid-template-areas: "say" "disc" "use"; grid-template-rows: none; }
+    .disc { justify-self: center; }
+    .heads { display: none; }
+    .check { grid-template-columns: 1fr 1.25fr; }
+    .check h3 { grid-column: 1 / -1; padding: 0 0 10px; }
+    .check .num, .check .found .num { font-size: 19vw; line-height: .95; }
+    .check p { font-size: 19px; }
+    .check .said::before, .check .found::before { font-style: italic; color: var(--soft); }
+    .check .said::before { content: "The score said"; }
+    .check .found::before { content: "I found"; }
+    .about, .asks, .group, .items { grid-template-columns: 1fr; }
+    .group > h3 svg { display: inline-block; width: 62px; margin: 0 12px 0 0; vertical-align: -4px; }
+    .path { grid-template-columns: 1fr; }
+    .steps { padding: 0 var(--pad); }
+    .contact { grid-template-columns: 1fr; background: #d0dce8; }
+    .contact .words { order: -1; padding: var(--gap) var(--pad) 40px; background: linear-gradient(180deg, #c3d5d5, #d0dce8); }
+    .contact .sea img { -webkit-mask-image: none; mask-image: none; min-height: 0; }
+    .foot { padding-top: 34px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#papers">Skip to papers</a>
+
+<main id="site">
+  <div class="flight" id="flight">
+    <canvas id="patients" aria-hidden="true"></canvas>
+
+    <header class="hero" id="top">
+      <nav class="top" aria-label="Sections">
+        <a href="#findings">Findings</a>
+        <a href="#papers">Papers</a>
+        <a href="#path">Path</a>
+        <a href="#next">Next</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="stage">
+        <div class="who">
+          <h1><span>Abdullah</span><span>Khondoker</span></h1>
+          <p class="statement" id="statement">I build medical AI that is honest about what it knows.</p>
+          <p class="links" id="links"></p>
+        </div>
+        <div class="globe" id="globe"><div class="portrait" id="portrait"></div></div>
+      </div>
+      <ul class="news" id="news"></ul>
+    </header>
+
+    <section class="audit" id="audit">
+      <div class="say">
+        <h2>Would you trust this model?</h2>
+        <p>An AI has arrived at a new hospital. It promises to catch at least 900 of the 1,000 patients who need a referral. Each point is one of them. Nobody knows the true number here yet. You can check some of the patients by hand. How many?</p>
+      </div>
+      <div class="disc" id="disc"></div>
+      <div class="use">
+        <label for="size"><span>Patients to check</span><output id="sizeOut" for="size">300</output></label>
+        <input type="range" id="size" min="50" max="600" step="10" value="300">
+        <p class="fine">Choose before you look. Checking until the answer looks good would break the 95% guarantee.</p>
+        <div class="buttons">
+          <button type="button" id="run">Run the audit</button>
+          <button type="button" id="reveal" class="quiet" hidden>Show the rest</button>
+        </div>
+        <div class="verdict" id="verdict" role="status" aria-live="polite"></div>
+        <p class="fine">These patients are simulated. The exact hypergeometric bound is real, and it is the idea behind <a href="#paper-saferefer">SafeRefer</a>, simplified here.</p>
+      </div>
+    </section>
+  </div>
+
+  <div id="rest"></div>
+</main>
+
+<noscript><p class="trouble">This page needs JavaScript to show the papers. You can also reach me at abdullahkhondoker007@gmail.com or on <a href="https://scholar.google.com/citations?user=CByf8YkAAAAJ">Google Scholar</a>.</p></noscript>
+
+<script>
+(() => {
+  "use strict";
+  const REPO = "AbdullahKhondoker/AbdullahKhondoker.github.io";
+  const $ = id => document.getElementById(id);
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const curl = s => s.replace(/(\w)'(\w)/g, "$1\u2019$2").replace(/(\w)'/g, "$1\u2019");
+  const rich = s => curl(esc(s)).replace(/\s*\{[\w-]+\}/g, "").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\^(.+?)\^/g, "<sup>$1</sup>").replace(/\b(Grad-CAM|CK-MB|HAM10000)\b/g, '<span class="nb">$1</span>');
+  const list = x => Array.isArray(x) ? x : [];
+
+  async function getContent() {
+    const res = await fetch("content.json", { cache: "no-cache" });
+    if (!res.ok) throw new Error("content.json was not found");
+    const text = await res.text();
+    try {
+      return { data: JSON.parse(text), updated: res.headers.get("last-modified") };
+    } catch (err) {
+      console.error("content.json has a typing mistake. Open cv.html to see the line. " + err.message);
+      return { data: await lastGoodVersion() };
+    }
+  }
+
+  async function lastGoodVersion() {
+    const log = await (await fetch(`https://api.github.com/repos/${REPO}/commits?path=content.json&per_page=10`)).json();
+    for (const c of log) {
+      try {
+        return JSON.parse(await (await fetch(`https://raw.githubusercontent.com/${REPO}/${c.sha}/content.json`)).text());
+      } catch (e) { continue; }
+    }
+    throw new Error("no readable version of content.json");
+  }
+
+  const STAGES = {
+    "published": { group: "peer", rise: 1, say: "Published" },
+    "accepted": { group: "peer", rise: .72, say: "Accepted" },
+    "under review": { group: "review", rise: .4, say: "Under review" },
+    "submitted": { group: "review", rise: .4, say: "Submitted" },
+    "in preparation": { group: "prep", rise: .22, say: "In preparation" }
+  };
+  const stage = p => STAGES[String(p.status).trim().toLowerCase()] || STAGES["in preparation"];
+  const GROUPS = [["peer", "Peer reviewed", .9], ["review", "Under review", .42], ["prep", "In preparation", .22]];
+
+  function sun(rise) {
+    const cy = 47 + 17 - rise * 38;
+    return `<svg viewBox="0 0 92 50" aria-hidden="true"><defs><clipPath id="h${rise * 100 | 0}"><rect width="92" height="46"/></clipPath></defs><circle cx="46" cy="${cy}" r="17" fill="#f7b91d" clip-path="url(#h${rise * 100 | 0})"/><path d="M0 46.75H92" stroke="#0b3140" stroke-width="1.5"/></svg>`;
+  }
+
+  const me = s => esc(s).replace(/A\. Khondoker/, "<b>A. Khondoker</b>");
+
+  function statusLine(p) {
+    const s = stage(p);
+    let t = s.say;
+    if (s === STAGES.accepted && p.presented) t += " and presented";
+    if (p.date) t += `, ${esc(p.date)}`;
+    return t;
+  }
+
+  function paper(p) {
+    const link = p.link || (p.doi ? "https://doi.org/" + p.doi : "");
+    const title = curl(esc(p.title));
+    return `<article class="paper" id="paper-${esc(p.id)}">
+      <h4>${link ? `<a href="${esc(link)}">${title}</a>` : title}</h4>
+      <p class="by">${me(p.authors)}</p>
+      <p class="where">${p.shortVenue ? `<i>${esc(p.shortVenue)}</i>. ` : ""}${statusLine(p)}.</p>
+      ${p.summary ? `<details><summary>What it found</summary><p>${rich(p.summary)}</p></details>` : ""}
+    </article>`;
+  }
+
+  function build(d, updated) {
+    const papers = list(d.papers);
+    const by = g => papers.filter(p => stage(p).group === g);
+    const linkTo = id => papers.some(p => p.id === id) ? `#paper-${esc(id)}` : "";
+    const wrapLink = (id, html) => linkTo(id) ? `<a href="${linkTo(id)}">${html}</a>` : html;
+
+    $("statement").textContent = d.statement || "";
+    $("links").innerHTML = `<a href="mailto:${esc(d.email)}">Email</a>` + list(d.links).map(l => `<a href="${esc(l.url)}">${esc(l.label)}</a>`).join("");
+    $("news").innerHTML = list(d.news).slice(0, 3).map(n => `<li><time>${esc(n.date)}</time>${wrapLink(n.paper, rich(n.text))}</li>`).join("");
+    const ph = d.photos || {};
+    if (ph.portrait) $("portrait").innerHTML = `<img src="${esc(ph.portrait.file)}" alt="${esc(ph.portrait.alt)}">`;
+
+    const n = { peer: by("peer").length, review: by("review").length, prep: by("prep").length };
+    const parts = [n.peer && `${n.peer} peer reviewed`, n.review && `${n.review} under review`, n.prep && `${n.prep} in preparation`].filter(Boolean);
+    const count = parts.length > 1 ? parts.slice(0, -1).join(", ") + " and " + parts[parts.length - 1] : parts[0] || "";
+
+    const steps = [
+      ...list(d.research).map(r => ({ ...r, line: [String(r.roles || "").split("|")[0].replace(/\(.*?\)/, "").trim(), r.city].filter(Boolean).join(", ") })),
+      ...list(d.education).map(e => ({ ...e, line: [e.degree, e.result].filter(Boolean).join(". ") }))
+    ];
+    const next = d.next || {}, contact = d.contact || {};
+
+    $("rest").innerHTML = `
+      <section class="band" id="findings">
+        <h2>Four strong scores, checked again</h2>
+        <div class="checks">
+          <div class="heads"><span></span><span>What the score said</span><span>What I found</span></div>
+          ${list(d.findings).map(f => `<div class="check">
+            <h3>${wrapLink(f.paper, rich(f.subject))}</h3>
+            <div class="said"><span class="num">${esc(f.said)}</span><p>${rich(f.saidLabel)}</p></div>
+            <div class="found"><span class="num">${esc(f.found)}</span><p>${rich(f.foundLabel)}</p></div>
+          </div>`).join("")}
+        </div>
+      </section>
+
+      <section class="band" id="about">
+        <div class="about">
+          <h2>A strong score is not evidence of safe decisions.</h2>
+          <div class="prose">${list(d.about).map(p => `<p>${rich(p)}</p>`).join("")}</div>
+        </div>
+        <div class="asks">${list(d.questions).map(q => `<div><h3>${rich(q.title)}</h3><p>${rich(q.text)}</p></div>`).join("")}</div>
+      </section>
+
+      <section class="band" id="papers">
+        <h2>Papers</h2>
+        <p class="count">${count}. The sun rises as each paper gets closer to print.</p>
+        ${GROUPS.filter(([g]) => n[g]).map(([g, label, rise]) => `<div class="group"><h3>${sun(rise)}${label}</h3><div>${by(g).map(paper).join("")}</div></div>`).join("")}
+      </section>
+
+      <section class="path" id="path">
+        ${ph.convocation ? `<figure><img src="${esc(ph.convocation.file)}" alt="${esc(ph.convocation.alt)}" loading="lazy">${ph.convocation.caption ? `<figcaption>${rich(ph.convocation.caption)}</figcaption>` : ""}</figure>` : ""}
+        <div class="steps">
+          <h2>The path so far</h2>
+          ${steps.map(s => `<div class="step"><p class="when">${esc(s.dates)}</p><h3>${rich(s.place)}</h3>${s.line ? `<p class="role">${rich(s.line)}</p>` : ""}<p class="what">${rich(s.onWebsite)}</p></div>`).join("")}
+        </div>
+      </section>
+
+      <section class="next" id="next">
+        <h2>${rich(next.title)}</h2>
+        <p class="intro">${rich(next.intro)}</p>
+        <div class="items">${list(next.items).map(q => `<div><h3>${rich(q.title)}</h3><p>${rich(q.text)}</p></div>`).join("")}</div>
+        <p class="vision">${rich(next.vision)}</p>
+      </section>
+
+      <section class="contact" id="contact">
+        <div class="sea">${ph.sea ? `<img src="${esc(ph.sea.file)}" alt="${esc(ph.sea.alt)}" loading="lazy">` : ""}</div>
+        <div class="words">
+          <h2>${rich(contact.title)}</h2>
+          <p>${rich(contact.text)}</p>
+          <p class="mail"><a href="mailto:${esc(d.email)}">${esc(d.email)}</a></p>
+          <p class="links">${list(d.links).map(l => `<a href="${esc(l.url)}">${esc(l.label)}</a>`).join("")}</p>
+          <p class="foot"><span id="clock"></span>${updated ? `<br>This page was last updated on ${new Date(updated).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}.` : ""}</p>
+        </div>
+      </section>`;
+
+    const tick = () => { $("clock").textContent = "It is " + new Date().toLocaleTimeString("en-US", { timeZone: "Asia/Dhaka", hour: "numeric", minute: "2-digit" }) + " in Dhaka right now."; };
+    tick(); setInterval(tick, 15000);
+
+    const openTarget = () => {
+      const el = location.hash.length > 1 && $(location.hash.slice(1));
+      if (!el) return;
+      const det = el.querySelector && el.matches(".paper") && el.querySelector("details");
+      if (det) det.open = true;
+      el.scrollIntoView();
+    };
+    addEventListener("hashchange", openTarget);
+    openTarget();
+  }
+
+  getContent().then(r => build(r.data, r.updated)).catch(err => {
+    console.error(err);
+    $("rest").innerHTML = `<p class="trouble">The papers could not be loaded just now. Please reload the page, or write to abdullahkhondoker007@gmail.com.</p>`;
+  });
+
+  const N = 1000, PROMISE = 900, ALPHA = .05;
+  const lf = new Float64Array(N + 1);
+  for (let i = 1; i <= N; i++) lf[i] = lf[i - 1] + Math.log(i);
+  const choose = (a, b) => b < 0 || b > a ? -Infinity : lf[a] - lf[b] - lf[a - b];
+  const pmf = (x, K, n) => Math.exp(choose(K, x) + choose(N - K, n - x) - choose(N, n));
+  const upper = (k, K, n) => { let s = 0; for (let x = k; x <= Math.min(n, K); x++) s += pmf(x, K, n); return s; };
+  const lower = (k, K, n) => { let s = 0; for (let x = Math.max(0, n - (N - K)); x <= k; x++) s += pmf(x, K, n); return s; };
+  function atLeast(k, n) { let a = k, b = N - (n - k); while (a < b) { const m = (a + b) >> 1; if (upper(k, m, n) > ALPHA) b = m; else a = m + 1; } return a; }
+  function atMost(k, n) { let a = k, b = N - (n - k); while (a < b) { const m = (a + b + 1) >> 1; if (lower(k, m, n) > ALPHA) a = m; else b = m - 1; } return a; }
+  window.auditMath = { atLeast, atMost, pmf };
+
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  let caught, order, checked = 0, shown = false, goal = 0, busy = false, phase = "ready", truth;
+  function newHospital() {
+    truth = 820 + Math.floor(Math.random() * 156);
+    caught = new Uint8Array(N).fill(1);
+    shuffle([...Array(N).keys()]).slice(0, N - truth).forEach(i => caught[i] = 0);
+    order = shuffle([...Array(N).keys()]);
+    checked = goal = 0; shown = false; phase = "ready";
+  }
+  newHospital();
+
+  const size = $("size"), run = $("run"), reveal = $("reveal"), verdict = $("verdict");
+  size.addEventListener("input", () => { $("sizeOut").textContent = size.value; });
+  run.addEventListener("click", () => {
+    if (busy) return;
+    if (phase === "done") {
+      newHospital(); rank();
+      size.disabled = false; reveal.hidden = true;
+      run.textContent = "Run the audit"; verdict.textContent = ""; verdict.className = "verdict";
+      wake(); return;
+    }
+    goal = +size.value; size.disabled = true; busy = true; verdict.textContent = "Checking.";
+    rank(); wake();
+    if (still) { checked = goal; finish(); }
+  });
+  reveal.addEventListener("click", () => {
+    shown = true; reveal.hidden = true;
+    const p = document.createElement("p");
+    p.textContent = `The true number was ${truth} of 1,000.`;
+    verdict.append(p); wake();
+  });
+  function finish() {
+    const n = goal; let k = 0;
+    for (let i = 0; i < n; i++) k += caught[order[i]];
+    const lo = atLeast(k, n), hi = atMost(k, n);
+    let head, body, cls;
+    if (lo >= PROMISE) { head = "Certified"; cls = ""; body = `With 95% confidence it catches at least ${lo} of the 1,000 here.`; }
+    else if (hi < PROMISE) { head = "Promise broken"; cls = "bad"; body = `With 95% confidence it catches at most ${hi} of the 1,000 here. It should not be used at this cutoff.`; }
+    else { head = "Not enough evidence"; cls = "unsure"; body = `It may be catching as few as ${lo} of the 1,000. A larger check could settle it.`; }
+    verdict.className = "verdict " + cls;
+    verdict.innerHTML = `<strong>${head}</strong>You checked ${n} patients and the model caught ${k}. ${body}`;
+    phase = "done"; busy = false; run.textContent = "Next hospital"; reveal.hidden = false;
+    verdict.scrollIntoView({ block: "nearest" });
+  }
+  const place = new Int32Array(N);
+  function rank() { order.forEach((p, i) => place[p] = i); }
+  rank();
+
+  const cv = $("patients"), ctx = cv.getContext("2d");
+  const GOLD = Math.PI * (3 - Math.sqrt(5));
+  const pts = Array.from({ length: N }, (_, i) => {
+    const y = 1 - 2 * (i + .5) / N, r = Math.sqrt(1 - y * y), a = i * GOLD;
+    const dr = Math.sqrt((i + .5) / N);
+    return { x: Math.cos(a) * r, y, z: Math.sin(a) * r, dx: Math.cos(a) * dr, dy: Math.sin(a) * dr, late: Math.random(), sx: Math.random() * 2 - .5, sy: Math.random() * 1.4 - .4 };
+  });
+  let W = 0, H = 0;
+  function fit() {
+    const d = Math.min(devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * d; cv.height = H * d;
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    wake();
+  }
+  let aimX = 0, aimY = 0, tiltX = 0, tiltY = 0;
+  if (!still) addEventListener("pointermove", e => { if (e.pointerType === "mouse") { aimX = e.clientX / innerWidth - .5; aimY = e.clientY / innerHeight - .5; } }, { passive: true });
+
+  const ease = t => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t);
+  const t0 = performance.now();
+  let turn = .6, last = t0, awake = false;
+
+  function draw(now) {
+    const dt = Math.min(50, now - last); last = now;
+    const g = $("globe").getBoundingClientRect(), pr = $("portrait").getBoundingClientRect();
+    const dr = $("disc").getBoundingClientRect(), sea = $("audit").getBoundingClientRect();
+    const words = [$("news"), document.querySelector(".say"), document.querySelector(".use"), document.querySelector(".who")].map(e => e.getBoundingClientRect());
+    ctx.clearRect(0, 0, W, H);
+    const arrive = still ? 1 : Math.min(1, (now - t0) / 1900);
+    if (!still) { turn += dt * .00012; tiltX += (aimX - tiltX) * .05; tiltY += (aimY - tiltY) * .05; }
+    const gx = g.left + g.width / 2, gy = g.top + g.height / 2;
+    const R = pr.height * .76;
+    const px = pr.width / 2, py = pr.height / 2;
+    const cx = dr.left + dr.width / 2, cy = dr.top + dr.height / 2, DR = dr.width / 2 * .97;
+    const cell = DR / Math.sqrt(N);
+    const go = still ? (sea.top < H * .5 ? 1 : 0) : (H * .86 - sea.top) / (H * .72);
+    const a = turn + tiltX * .9, ca = Math.cos(a), sa = Math.sin(a), b = .36 + tiltY * .5, cb = Math.cos(b), sb = Math.sin(b);
+    const wave = still ? .2 : Math.sin(now / 2600) * 1.25;
+
+    if (busy && !still) { checked = Math.min(goal, checked + goal * dt / 1500); if (checked >= goal) finish(); }
+
+    for (let i = 0; i < N; i++) {
+      const p = pts[i];
+      const x1 = p.x * ca - p.z * sa, z1 = p.x * sa + p.z * ca;
+      const y2 = p.y * cb - z1 * sb, z2 = p.y * sb + z1 * cb;
+      const s = 1 / (1.25 - z2 * .25);
+      let x = gx + x1 * R * s, y = gy - y2 * R * s;
+      if (arrive < 1) { const k = 1 - ease(arrive * 1.5 - p.late * .5); x += (p.sx * W - x) * k; y += (p.sy * H - y) * k; }
+      const f = ease(go * 1.55 - p.late * .55);
+      let alpha = .38 + .5 * (z2 + 1) / 2, rad = 1.3 + 1.5 * (z2 + 1) / 2;
+      const ex = (x - gx) / px, ey = (y - gy) / py, e = Math.sqrt(ex * ex + ey * ey);
+      const veil = z2 < 0 ? (e < 1.01 ? 0 : 1) : ease((e - .84) / .2);
+      alpha *= veil + (1 - veil) * f;
+      if (f > 0) {
+        const bend = Math.sin(f * Math.PI) * (p.late - .5) * 150;
+        x += (cx + p.dx * DR - x) * f + bend; y += (cy + p.dy * DR - y) * f;
+        rad += (cell * .5 - rad) * f; alpha += (.62 - alpha) * f;
+      }
+      if (y < -8 || y > H + 8) continue;
+      if (f > 0 && f < 1 && words.some(w => x > w.left - 8 && x < w.right + 8 && y > w.top - 8 && y < w.bottom + 8)) alpha *= .16;
+      const below = y > sea.top;
+      const lit = place[i] < checked, seen = f > .5 && (lit || shown);
+      if (seen) {
+        if (caught[i]) { ctx.globalAlpha = lit ? 1 : .42; ctx.fillStyle = "#f7b91d"; ctx.beginPath(); ctx.arc(x, y, rad * (lit ? 1.18 : 1), 0, 6.2832); ctx.fill(); }
+        else { ctx.globalAlpha = lit ? 1 : .9; ctx.strokeStyle = "#ff7354"; ctx.lineWidth = Math.max(1.5, rad * .55); ctx.beginPath(); ctx.arc(x, y, rad * 1.15, 0, 6.2832); ctx.stroke(); }
+      } else {
+        const glow = f < .5 && Math.abs(p.y - wave) < .13;
+        ctx.globalAlpha = glow ? Math.min(1, alpha * 1.6) : alpha;
+        ctx.fillStyle = below ? "#a9cfdd" : glow ? "#e88a00" : "#0b3140";
+        ctx.beginPath(); ctx.arc(x, y, glow ? rad * 1.5 : rad, 0, 6.2832); ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+  function onScreen() { const r = $("flight").getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }
+  function frame(now) {
+    if (!onScreen() || document.hidden) { awake = false; return; }
+    draw(now);
+    if (still) { awake = false; return; }
+    requestAnimationFrame(frame);
+  }
+  function wake() { if (!awake) { awake = true; last = performance.now(); requestAnimationFrame(frame); } }
+  addEventListener("scroll", wake, { passive: true });
+  addEventListener("resize", fit);
+  document.addEventListener("visibilitychange", wake);
+  fit();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+{
+  "name": "Abdullah Khondoker",
+  "statement": "I build medical AI that is honest about what it knows.",
+  "location": "Dhaka, Bangladesh",
+  "email": "abdullahkhondoker007@gmail.com",
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/AbdullahKhondoker" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/abdullah-khondoker" },
+    { "label": "Google Scholar", "url": "https://scholar.google.com/citations?user=CByf8YkAAAAJ" }
+  ],
+
+  "news": [
+    { "date": "20 December 2026", "text": "My heart attack classification paper was accepted at Health Informatics Journal.", "paper": "cardiorisk" },
+    { "date": "20 December 2026", "text": "I presented SkinDisNet-H at ICCIT 2026.", "paper": "skindisnet" },
+    { "date": "December 2026", "text": "Flip-priced decisions was submitted to Diagnostic and Prognostic Research.", "paper": "flip" }
+  ],
+
+  "papers": [
+    {
+      "id": "csde",
+      "status": "accepted",
+      "presented": true,
+      "date": "",
+      "title": "Corrected Without Looking: Post-Hoc Long-Tail Rebalancing Leaves Model Evidence Provably Unchanged",
+      "authors": "A. Khondoker, S. R. Nirob, M. G. S. Shakil, M. J. Rahman",
+      "venue": "2026 IEEE 11th Asia-Pacific Conference on Computer Science and Data Engineering (CSDE)",
+      "shortVenue": "IEEE CSDE 2026",
+      "link": "",
+      "linkLabel": "",
+      "doi": "",
+      "summary": "Tau-normalization, learnable weight scaling and post-hoc logit adjustment only scale or shift a linear head, so class-conditional Grad-CAM cannot change. Across 47,952 comparisons on four ViT-S/16 classifiers, the change stayed below 2.9 × 10^-6^. The paper also introduces the Explanation Migration Index."
+    },
+    {
+      "id": "qpain",
+      "status": "published",
+      "presented": true,
+      "date": "",
+      "title": "Uncertainty-Aware and Explainable Feature-Level Ensembles for CT-Based Kidney Stone Detection",
+      "authors": "A. Khondoker, F. A. Richi, S. B. Islam, K. Tanvir, D. J. Gomes, M. Rahman",
+      "venue": "2026 IEEE 2nd International Conference on Quantum Photonics, Artificial Intelligence, and Networking (QPAIN)",
+      "shortVenue": "IEEE QPAIN 2026",
+      "link": "https://ieeexplore.ieee.org/document/11546296",
+      "linkLabel": "IEEE Xplore",
+      "doi": "10.1109/QPAIN69676.2026.11546296",
+      "summary": "My undergraduate thesis. A ResNet18 and DenseNet121 feature-level ensemble for slice-wise CT classification, with Monte Carlo dropout to flag uncertain cases for review."
+    },
+    {
+      "id": "skindisnet",
+      "status": "accepted",
+      "presented": true,
+      "date": "",
+      "title": "SkinDisNet-H: Fusion-Dependent Error Detectability in Clinical Skin Disease Classification? A Patient-Disjoint Evaluation",
+      "authors": "A. Khondoker, E. Kanon, M. S. Al Huda, C. I. Teran Valadez, T. Bhuiyan",
+      "venue": "29th International Conference on Computer and Information Technology (ICCIT 2026)",
+      "shortVenue": "ICCIT 2026",
+      "link": "",
+      "linkLabel": "",
+      "doi": "",
+      "summary": "1,710 photos of 416 patients. Under a random image split, 87.5 to 91.1% of test images had the same patient in training. Keeping patients disjoint dropped accuracy from between 81.2 and 84.8% to 46.1%, dropped error-detection AUROC from about 0.85 to 0.68, and erased the model's apparent edge in spotting its own errors."
+    },
+    {
+      "id": "cardiorisk",
+      "status": "accepted",
+      "presented": false,
+      "date": "December 2026",
+      "title": "An Explainable Machine-Learning Framework for Heart Attack Classification with a Deployed Web Application and Proposed Hospital-System Integration",
+      "authors": "A. Khondoker, E. Kanon, M. S. Al Huda, M. A. Ali, S. M. Shaharum",
+      "venue": "Health Informatics Journal (SAGE)",
+      "shortVenue": "Health Informatics Journal",
+      "link": "",
+      "linkLabel": "",
+      "doi": "",
+      "summary": "CardioRisk AI. A leakage-free pipeline on 1,319 hospital records, Platt-calibrated, explained with SHAP and LIME, and deployed as a Streamlit app. Removing troponin and CK-MB dropped ROC AUC from 0.98 to 0.59, which shows how much the model rests on two markers that already help diagnose the outcome."
+    },
+    {
+      "id": "saferefer",
+      "status": "under review",
+      "presented": false,
+      "date": "",
+      "title": "Certifying the Referral Sensitivity of Diabetic Retinopathy AI at a New Hospital: An Exact Audit of a Few Hundred Randomly Graded Images",
+      "authors": "A. Khondoker, S. M. Hossain, D. J. Gomes, M. Rahman",
+      "venue": "International Journal of Retina and Vitreous (BMC)",
+      "shortVenue": "International Journal of Retina and Vitreous",
+      "link": "",
+      "linkLabel": "",
+      "doi": "",
+      "summary": "SafeRefer. A DINOv2 model trained on APTOS 2019, audited 1,000 times per setting on DDR, IDRiD and EyePACS. It returns a cutoff with sensitivity of at least 0.90 at 95% confidence on the audited batch, a certified verdict that capacity cannot meet the target, or a request for more grades. Bootstrap, Wald and conformal re-tuning broke their 5% error promise in most settings. SafeRefer never exceeded 4.1%."
+    },
+    {
+      "id": "dsman",
+      "status": "under review",
+      "presented": false,
+      "date": "",
+      "title": "DSMAN: Dual-Stream Morphological Attention with Gated Cross-Stream Interaction for Explainable Nail Pathology Recognition",
+      "authors": "S. R. Nirob, A. Khondoker, M. O. Patwary, P. R. Das, M. R. Islam, M. S. Islam, N. Ahmed, F. Ahmed",
+      "venue": "Array (Elsevier)",
+      "shortVenue": "Array (Elsevier)",
+      "link": "",
+      "linkLabel": "",
+      "doi": "",
+      "summary": ""
+    },
+    {
+      "id": "flip",
+      "status": "submitted",
+      "presented": false,
+      "date": "December 2026",
+      "title": "Flip-Priced Decisions Miss Fewer Critical Skin Lesions than Standard Corrections of Dermoscopy Classifiers: Retrospective External Validation",
+      "authors": "A. Khondoker, P. R. Das, S. R. Nirob, N. Ahmed, F. Ahmed, M. S. Islam",
+      "venue": "Diagnostic and Prognostic Research (BMC)",
+      "shortVenue": "Diagnostic and Prognostic Research",
+      "link": "",
+      "linkLabel": "",
+      "doi": "",
+      "summary": "A decision rule that corrects a deployed dermoscopy classifier without retraining. It prices both the clinical cost of each error and the cost of overturning a correct prediction. At an external hospital, under a plan registered before data access, it missed 111 critical lesions per 1,000 images against 170 for the best of eight standard corrections, and overturned 24 correct predictions against 40."
+    },
+    {
+      "id": "plasma",
+      "status": "in preparation",
+      "presented": false,
+      "date": "",
+      "title": "PLASMA: Lesion-Mask Supervision Makes Transformer Attention Localize Brain Tumors on MRI without Loss of Classification Accuracy",
+      "authors": "A. Khondoker et al.",
+      "venue": "",
+      "shortVenue": "",
+      "link": "",
+      "linkLabel": "",
+      "doi": "",
+      "summary": "Without supervision, a Swin-Tiny classifier reached 99.4% accuracy while its attention barely touched the tumor (IoU 0.029). Training attention on expert masks raised the overlap to 0.404 with no loss in accuracy, and it localized better than Grad-CAM. Yet the decision barely used it. Lesion masks make attention a good pointer. Whether the model relies on it has to be tested separately."
+    }
+  ],
+
+  "findings": [
+    {
+      "subject": "Diabetic retinopathy at a new hospital",
+      "said": "0.93", "saidLabel": "AUROC, held at an external site",
+      "found": "32%", "foundLabel": "of the images that needed referral were caught by the original cutoff",
+      "paper": "saferefer"
+    },
+    {
+      "subject": "Skin disease in 416 patients",
+      "said": "81%", "saidLabel": "accuracy when patients appeared in both training and test",
+      "found": "46%", "foundLabel": "accuracy once no patient appeared in both",
+      "paper": "skindisnet"
+    },
+    {
+      "subject": "Heart attack in 1,319 records",
+      "said": "0.98", "saidLabel": "ROC AUC with every input",
+      "found": "0.59", "foundLabel": "ROC AUC without troponin and CK-MB, two markers that already help diagnose a heart attack",
+      "paper": "cardiorisk"
+    },
+    {
+      "subject": "Brain tumor MRI",
+      "said": "0.40", "saidLabel": "attention overlap with the tumor after training on expert masks, up from 0.03",
+      "found": "2%", "foundLabel": "median change in the decision margin when that attention was replaced",
+      "paper": "plasma"
+    }
+  ],
+
+  "about": [
+    "My undergraduate thesis detected kidney stones on CT with 99.4% accuracy. The number came from a single public dataset and was never tested anywhere else. That gap turned my work from building models to testing them.",
+    "Every study since has found something the headline score did not show. In one, the same patients sat in both training and test. In another, the model pointed at the tumor without relying on it. So I judge a model by the decisions it makes about patients, and I try to certify those decisions.",
+    "I am a Research Assistant at the Artificial Intelligence Research & Innovation Lab in Dhaka, and I am applying to PhD programs for Fall 2027."
+  ],
+
+  "questions": [
+    {
+      "title": "Does the test set remember training?",
+      "text": "An image-level split of HAM10000 leaks 39.49% of its test images through shared lesions, and file hashing almost entirely misses it. In my skin disease data, age, sex and lesion location alone reached 81.9% accuracy under the leaky split. That makes a cheap test for patient overlap."
+    },
+    {
+      "title": "Can the decision be certified?",
+      "text": "SafeRefer grades a few hundred random images at a new hospital and uses an exact hypergeometric test to certify a referral cutoff, with an error rate it can promise in advance."
+    },
+    {
+      "title": "Does the explanation show the evidence?",
+      "text": "I proved that three standard long-tail corrections raise rare-class recall while leaving Grad-CAM exactly unchanged. All 286 wrong-to-right corrections came with the same evidence as before."
+    }
+  ],
+
+  "next": {
+    "title": "So far I certify one finding, at one site, once.",
+    "intro": "A hospital that deploys a model needs more than that. These are the questions I want my PhD to answer.",
+    "items": [
+      { "title": "When does a site need labels at all?", "text": "A label-free signal, such as distance from the audited batch, that predicts a loss of sensitivity and tells a hospital when to spend its grading budget." },
+      { "title": "Can one audit cover many findings?", "text": "A triage model may flag dozens of conditions, each with its own cutoff. For a finding in 1% of scans, a simultaneous guarantee needs thousands of random scans. Enriched sampling, reweighted to stay unbiased, could make it affordable." },
+      { "title": "Can a guarantee survive change?", "text": "Scanners and patients drift after deployment. Anytime-valid confidence sequences stay valid however often a clinic checks, so a certificate could be renewed rather than reissued." },
+      { "title": "Does a multimodal model use the context it is given?", "text": "Certifying how often a model's output changes when the clinical context should change it, and how often it stays put when it should not." }
+    ],
+    "vision": "In the long run, I want to build a research organization that makes early-detection tools for silent diseases, each able to say when its own normal result should not reassure a patient."
+  },
+
+  "education": [
+    {
+      "place": "American International University-Bangladesh (AIUB)",
+      "city": "Dhaka",
+      "dates": "January 2022 to April 2026",
+      "degree": "B.Sc. in Computer Science and Engineering",
+      "major": "Information Systems",
+      "result": "CGPA: 3.78/4.00",
+      "onWebsite": "Thesis graded A+ and published at IEEE QPAIN 2026. Cum Laude Medal, and Dean's List of Honors in three semesters.",
+      "onCV": [
+        "**Thesis (A+):** Uncertainty-Aware and Explainable Feature-Level Ensembles for CT-Based Kidney Stone Detection. Published as a first-author paper at IEEE QPAIN 2026 {qpain}. Advisor: Dipta Justin Gomes.",
+        "**Honors:** Cum Laude Medal; Dean's List of Honors, three semesters (Spring 2022-23, Fall 2023-24, Fall 2024-25)."
+      ]
+    }
+  ],
+
+  "research": [
+    {
+      "place": "Artificial Intelligence Research & Innovation Lab (AIRIL)",
+      "city": "Dhaka",
+      "dates": "March 2026 to Present",
+      "roles": "Research Assistant (Sep 2026 to Present) | Research Intern (Mar 2026 to Sep 2026)",
+      "supervisor": "Md. Sadi Al Huda, Chief Executive Officer",
+      "onWebsite": "I led PLASMA, designed SkinDisNet-H and built CardioRisk AI. I also audited the BRISC brain MRI data and found that 66.8% of a widely used Kaggle dataset are exact copies of BRISC images, so it cannot serve as an external test set.",
+      "onCV": [
+        "Led PLASMA, which trains the attention of a Swin transformer on expert tumor masks. Without the masks, the model reached 99.4% accuracy while its attention barely overlapped the tumor (IoU 0.03). PLASMA raised overlap to 0.40 with no loss in accuracy, but intervention tests showed the decision barely relied on that attention. Tested externally on BraTS and UPenn-GBM {plasma}.",
+        "Audited the BRISC data with perceptual hashing and found that 66.8% of a widely used Kaggle brain MRI dataset are exact copies of BRISC images, so it cannot serve as an external test set {plasma}.",
+        "Designed SkinDisNet-H, a CNN-Transformer fusion model, and tested it on 1,710 photos of 416 patients. Once no patient appeared in both training and test sets, accuracy fell from 81-85% to 46%, calibration error roughly tripled, and the model's apparent edge in detecting its own errors disappeared. Age, sex and lesion location alone were enough to reveal the patient overlap {skindisnet}.",
+        "Built CardioRisk AI, a calibrated heart attack classifier developed on 1,319 hospital records and deployed as a Streamlit app. Removing two cardiac biomarkers (troponin and CK-MB) dropped ROC AUC from 0.98 to 0.59, showing how much the model depends on them {cardiorisk}."
+      ]
+    },
+    {
+      "place": "Independent Research, with AIUB faculty and students",
+      "city": "",
+      "dates": "2026",
+      "roles": "",
+      "supervisor": "",
+      "onWebsite": "I designed SafeRefer, proved that post-hoc long-tail corrections leave Grad-CAM evidence unchanged, introduced the Explanation Migration Index, and proposed flip-priced decisions.",
+      "onCV": [
+        "Designed SafeRefer, an exact hypergeometric audit that certifies a diabetic retinopathy model's referral sensitivity at a new hospital from a few hundred graded images. At two external sites, the model's original threshold caught only about a third of referable cases. Across 1,000 simulated audits per setting, bootstrap, Wald and conformal re-tuning broke their 5% error promise in most settings, while SafeRefer never exceeded 4.1% {saferefer}.",
+        "Proved that τ-normalization, learnable weight scaling and post-hoc logit adjustment raise rare-class recall without changing a model's evidence, since class-conditional Grad-CAM stays the same for any linear-head classifier. On HAM10000, all 286 wrong-to-right corrections came with unchanged evidence, against none of 370 after retraining {csde}.",
+        "Proposed flip-priced decisions, a rule that corrects a deployed dermoscopy classifier without retraining by pricing both the clinical cost of each error and the cost of overturning a correct prediction. At an external hospital, analyzed under a plan registered before data access, it missed 111 critical lesions per 1,000 images against 170 for the best of eight standard corrections, and overturned 24 correct predictions against 40 {flip}.",
+        "Introduced the Explanation Migration Index and found that an image-level split of HAM10000 leaks 39.49% of test images through shared lesion IDs, a leak that file hashing almost entirely misses {csde}."
+      ]
+    }
+  ],
+
+  "photos": {
+    "portrait": { "file": "photo.jpg", "alt": "Abdullah Khondoker in a navy blazer" },
+    "convocation": { "file": "photo-convocation.jpg", "alt": "Abdullah Khondoker in a graduation gown and cap, holding a medal and a small photograph", "caption": "Convocation. A medal in one hand, a photograph in the other." },
+    "sea": { "file": "photo-casual.jpg", "alt": "Abdullah Khondoker smiling beside the sea" }
+  },
+
+  "contact": {
+    "title": "Write to me",
+    "text": "If you work on evaluation, calibration or deployment of medical imaging models, I would be glad to hear from you."
+  },
+
+  "cvOnly": {
+    "interests": "Trustworthy machine learning: calibration and uncertainty quantification, faithfulness of post-hoc explanations, and reliable evaluation under patient-level leakage and distribution shift, with applications in medical imaging.",
+    "website": "https://abdullahkhondoker.github.io/",
+    "other": [
+      {
+        "place": "Mir Trading Company",
+        "city": "Dhaka",
+        "dates": "July 2025 to September 2025",
+        "roles": "Trainee IT & Planning Engineer",
+        "onCV": [
+          "Sole IT resource for the office; built an HTML/CSS catalog prototype and digitized inventory records into a searchable format."
+        ]
+      }
+    ],
+    "skills": [
+      "**Programming:** Python, C/C++, Java, SQL, JavaScript",
+      "**Machine learning:** PyTorch, TensorFlow/Keras, scikit-learn, CatBoost, XGBoost, NumPy, pandas, OpenCV, Matplotlib",
+      "**Reliability methods:** probability calibration (Platt, isotonic, ECE), uncertainty estimation, conformal risk control, exact finite-sample tests (hypergeometric, Clopper-Pearson), Grad-CAM, SHAP, LIME, faithfulness metrics (deletion/insertion AUC), saliency sanity checks, equivalence testing (TOST), cluster-level bootstrap, perceptual-hash duplicate audits, leakage-controlled data splitting",
+      "**Tools:** Git/GitHub, LaTeX, Streamlit, Google Colab, Kaggle"
+    ],
+    "coursework": "CSC4232 Machine Learning; CSC2211 Algorithms; CSC1204 Discrete Mathematics; MAT3103 Computational Statistics & Probability; MAT3101 Numerical Methods; MAT2202 Matrices, Vectors & Fourier Analysis; MAT2101 Complex Variables, Laplace & Z-Transformations; CSC4180 Introduction to Data Science; CSC4285 Data Warehouse & Data Mining; CSC4197 Research Methodology"
+  }
+}

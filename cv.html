@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Abdullah_Khondoker_CV</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.3.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.3.1/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.3.1/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.3.1/400-italic.css">
+<style>
+  @page { size: letter; margin: .5in .58in .55in; @bottom-center { content: "Abdullah Khondoker | Curriculum Vitae | Page " counter(page) " of " counter(pages); font: 9pt Garamond, "Times New Roman", serif; color: #555; } }
+  @page :first { @bottom-center { content: ""; } }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font: 400 10.9pt/1.27 "EB Garamond", Garamond, "Times New Roman", serif; font-variant-numeric: lining-nums; color: #000; background: #dfe8ea; }
+  a { color: #1f4e8c; }
+  .sheet { width: 8.5in; max-width: 100%; margin: 24px auto; padding: .5in .58in; background: #fff; }
+  h1 { font-size: 18pt; font-weight: 700; line-height: 1.1; margin-bottom: 4pt; text-transform: uppercase; }
+  .contact { font-weight: 700; }
+  h2 { font-size: 12pt; font-weight: 700; text-transform: uppercase; border-bottom: 1px solid #000; margin: 9pt 0 4pt; padding-bottom: 1pt; break-after: avoid; }
+  .row { display: flex; justify-content: space-between; gap: 16px; font-weight: 700; break-after: avoid; }
+  .row span:last-child { white-space: nowrap; }
+  .boss { font-style: italic; break-after: avoid; }
+  .job + .job { margin-top: 3pt; }
+  ul { list-style: none; }
+  li { position: relative; padding-left: 14pt; text-align: justify; break-inside: avoid; }
+  li::before { content: "\2022"; position: absolute; left: 4pt; }
+  .pub { display: grid; grid-template-columns: 20pt 1fr; text-align: justify; break-inside: avoid; margin-bottom: 1.5pt; }
+  .plain p, p.plain { text-align: justify; }
+  .bar { position: sticky; top: 0; background: #0b3140; color: #fff; padding: 14px 20px; font-size: 18px; line-height: 1.4; display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; z-index: 5; }
+  .bar button { font: 500 18px/1 inherit; font-family: inherit; background: #f7b91d; color: #0b3140; border: 0; border-radius: 99px; padding: 11px 20px 13px; cursor: pointer; }
+  .bar input { font: inherit; padding: 6px 10px; border: 0; border-radius: 4px; width: 12em; }
+  .bar .state { flex-basis: 100%; }
+  .bar .state.bad { background: #ffe1da; color: #7a1600; padding: 12px 14px; border-radius: 4px; white-space: pre-wrap; }
+  @media print { body { background: #fff; } .bar { display: none; } .sheet { width: auto; margin: 0; padding: 0; } }
+</style>
+</head>
+<body>
+<div class="bar">
+  <button type="button" id="save">Save as PDF</button>
+  <label>Phone on the CV <input id="phone" type="tel" autocomplete="tel"></label>
+  <span>Your number stays in this browser. It is never published.</span>
+  <div class="state" id="state" role="status">Reading content.json.</div>
+</div>
+<main class="sheet" id="sheet"></main>
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const list = x => Array.isArray(x) ? x : [];
+  const KNOWN = { "published": 0, "accepted": 0, "under review": 1, "submitted": 1, "in preparation": 2 };
+  const norm = p => String(p.status || "").trim().toLowerCase();
+  let data;
+
+  const store = { get() { try { return localStorage.getItem("cv-phone") || ""; } catch (e) { return ""; } }, set(v) { try { localStorage.setItem("cv-phone", v); } catch (e) { return; } } };
+  $("phone").value = store.get();
+  $("phone").addEventListener("input", () => { store.set($("phone").value); if (data) render(); });
+  $("save").addEventListener("click", () => print());
+
+  function where(text, message) {
+    let line = (message.match(/line (\d+)/) || [])[1];
+    const pos = (message.match(/position (\d+)/) || [])[1];
+    if (!line && pos) line = text.slice(0, +pos).split("\n").length;
+    if (!line) return "";
+    const rows = text.split("\n"), n = +line;
+    return `Look at line ${n}, or the line just above it:\n` + rows.slice(Math.max(0, n - 3), n).map((r, i) => `${Math.max(1, n - 2) + i}   ${r.trim().slice(0, 110)}`).join("\n");
+  }
+
+  function render() {
+    const d = data, notes = [], cv = d.cvOnly || {};
+    const papers = list(d.papers), groups = [[], [], []];
+    papers.forEach(p => {
+      const s = norm(p);
+      if (!(s in KNOWN)) notes.push(`"${p.id}" has the status "${p.status}". Use one of: ${Object.keys(KNOWN).join(", ")}.`);
+      groups[KNOWN[s] ?? 2].push(p);
+    });
+    const number = {}; groups.flat().forEach((p, i) => number[p.id] = i + 1);
+    const curl = s => s.replace(/(\w)'(\w)/g, "$1\u2019$2").replace(/(\w)'/g, "$1\u2019");
+    const rich = s => curl(esc(s)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\^(.+?)\^/g, "<sup>$1</sup>").replace(/\{([\w-]+)\}/g, (m, id) => {
+      if (!number[id]) { notes.push(`A bullet mentions {${id}}, but no paper has that id.`); return ""; }
+      return `<b>[${number[id]}]</b>`;
+    });
+    const end = p => {
+      const s = norm(p), when = p.date ? ", " + esc(p.date) : "";
+      if (s === "published") return [p.link ? `<a href="${esc(p.link)}">${esc(p.linkLabel || "Link")}</a>.` : "", p.doi ? `DOI: ${esc(p.doi)}` : ""].filter(Boolean).join(" ") || `Published${when}.`;
+      if (s === "accepted") return `Accepted${p.presented ? " &amp; presented" : ""}${when}, to appear.`;
+      if (s === "submitted") return `Submitted${when}.`;
+      return s === "under review" ? "Under review." : "In preparation.";
+    };
+    const pub = p => {
+      const t = curl(esc(p.title)), v = p.venue ? ` ${esc(p.venue)}${norm(p) === "published" && p.link ? "," : "."}` : "";
+      return `<div class="pub"><span>[${number[p.id]}]</span><span>${esc(p.authors)}${/\.$/.test(p.authors) ? "" : "."} \u201c${t}${/[.?!]$/.test(p.title) ? "" : "."}\u201d${v} ${end(p)}</span></div>`;
+    };
+    const place = x => esc(x.place) + (x.city ? ", " + esc(x.city) : "");
+    const bullets = x => `<ul>${list(x.onCV).map(b => `<li>${rich(b)}</li>`).join("")}</ul>`;
+    const job = x => `<div class="job"><div class="row"><span>${place(x)}</span><span>${esc(x.dates)}</span></div>${x.roles ? `<div class="row"><span>${esc(x.roles)}</span></div>` : ""}${x.supervisor ? `<p class="boss">Supervisor: ${esc(x.supervisor)}</p>` : ""}${bullets(x)}</div>`;
+    const sec = (t, h) => h ? `<h2>${t}</h2>${h}` : "";
+    const many = (a, one, more) => a.length > 1 ? more : one;
+    const phone = $("phone").value.trim();
+
+    $("sheet").innerHTML = `<h1>${esc(d.name)}</h1>
+      <p class="contact">${[esc(d.email), esc(phone), esc(d.location)].filter(Boolean).join(" &nbsp;|&nbsp; ")}</p>
+      <p class="contact">${[{ label: "Personal Website", url: cv.website }, ...list(d.links)].filter(l => l.url).map(l => `<a href="${esc(l.url)}">${esc(l.label)}</a>`).join(" | ")}</p>` +
+      sec("Research Interests", cv.interests && `<p class="plain">${rich(cv.interests)}</p>`) +
+      sec("Education", list(d.education).map(e => `<div class="job"><div class="row"><span>${place(e)}</span><span>${esc(e.dates)}</span></div><div class="row"><span>${esc(e.degree)}${e.major ? ` (Major: ${esc(e.major)})` : ""}</span><span>${esc(e.result)}</span></div>${bullets(e)}</div>`).join("")) +
+      sec("Research Experience", list(d.research).map(job).join("")) +
+      sec("Peer-Reviewed Publications", groups[0].map(pub).join("")) +
+      sec(many(groups[1], "Manuscript Under Review", "Manuscripts Under Review"), groups[1].map(pub).join("")) +
+      sec(many(groups[2], "Manuscript in Preparation", "Manuscripts in Preparation"), groups[2].map(pub).join("")) +
+      sec("Other Experience", list(cv.other).map(job).join("")) +
+      sec("Skills", list(cv.skills).length && `<div class="plain">${cv.skills.map(s => `<p>${rich(s)}</p>`).join("")}</div>`) +
+      sec("Relevant Coursework", cv.coursework && `<p class="plain">${rich(cv.coursework)}</p>`);
+
+    const el = $("state");
+    el.className = "state" + (notes.length ? " bad" : "");
+    el.textContent = notes.length ? [...new Set(notes)].join("\n") : `content.json is fine. ${groups[0].length} peer reviewed, ${groups[1].length} under review, ${groups[2].length} in preparation.`;
+  }
+
+  (async () => {
+    let text = "";
+    try {
+      const res = await fetch("content.json", { cache: "no-cache" });
+      if (!res.ok) throw new Error("content.json was not found next to this page.");
+      text = await res.text();
+      data = JSON.parse(text);
+      render();
+    } catch (err) {
+      $("state").className = "state bad";
+      $("state").textContent = text ? "content.json has a typing mistake, so the website is showing the last good version.\n" + (where(text, err.message) || err.message) + "\nThe usual cause is a missing comma or quotation mark." : err.message;
+    }
+  })();
+})();
+</script>
+</body>
+</html>
